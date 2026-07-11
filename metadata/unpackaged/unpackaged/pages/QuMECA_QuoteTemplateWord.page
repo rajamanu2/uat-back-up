@@ -1,0 +1,293 @@
+<apex:page standardController="Quote" contentType="application/msword#{!quoteName}.doc" extensions="QuQuoteTemplateControllerWord"
+           applyHtmlTag="false" applyBodyTag="false" showHeader="false">
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+  <meta charset="utf-8"/>
+  <!--[if gte mso 9]>
+  <xml>
+    <w:WordDocument>
+      <w:View>Print</w:View>
+      <w:Zoom>100</w:Zoom>
+      <w:DoNotOptimizeForBrowser/>
+    </w:WordDocument>
+  </xml>
+  <![endif]-->
+  <style>
+    @page WordSection1 {
+      size: 21.0cm 29.7cm;
+      margin: 2cm 1.5cm 2.5cm 1.5cm;
+      mso-page-orientation: portrait;
+      mso-footer: f1;
+      mso-footer-margin: .5cm;
+      mso-header-margin: .5cm;
+    }
+    div.WordSection1 { page: WordSection1; }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 9pt;
+      color: #000;
+      line-height: 1.4;
+      tab-interval: 36.0pt;
+      mso-margin-top-alt: auto;
+      mso-margin-bottom-alt: auto;
+    }
+
+    .header-table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+    .header-table td { border: none; vertical-align: middle; }
+    .header-logo { width: 170px; }
+    .header-title { text-align: center; font-size: 12pt; font-weight: bold; line-height: 1.25; }
+
+    .header-rule {
+      border-bottom: 2pt solid #000;
+      mso-border-bottom-alt: solid windowtext 1.5pt;
+      margin-bottom: 12px;
+      font-size: 1pt;
+      line-height: 1pt;
+    }
+
+    table { width: 100%; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; margin-bottom: 10px; }
+    th, td { padding: 5px 7px; vertical-align: top; font-size: 9pt; }
+
+    .svc-table {
+      border-collapse: collapse;
+      margin: 0 0 10px 0;
+      mso-border-top-alt: solid windowtext .5pt;
+      mso-border-left-alt: solid windowtext .5pt;
+    }
+    .svc-table td {
+      border: none;
+      border-right: solid #000 .5pt;
+      border-bottom: solid #000 .5pt;
+      mso-border-right-alt: solid windowtext .5pt;
+      mso-border-bottom-alt: solid windowtext .5pt;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+    .svc-table tr { page-break-inside: avoid; }
+
+    .band-orange-cell { background-color: #F26522; color: #fff; font-weight: bold; font-size: 13pt; padding: 7px 8px; mso-background-source: auto; mso-pattern: auto; }
+    .band-teal-cell   { background-color: #15505E; color: #fff; font-weight: bold; padding: 6px 8px; mso-background-source: auto; mso-pattern: auto; }
+    .band-hide        { visibility: hidden; }
+
+    .svc-colhdr td   { background-color: #f2f2f2; font-weight: bold; text-align: center; mso-background-source: auto; mso-pattern: auto; }
+    .svc-subtotal td { background-color: #f2f2f2; font-weight: bold; text-align: right;  mso-background-source: auto; mso-pattern: auto; }
+
+    .mc1 { width: 4.0cm; } .mc2 { width: 2.3cm; } .mc3 { width: 1.9cm; } .mc4 { width: 0.9cm; }
+    .mc5 { width: 1.8cm; } .mc6 { width: 2.0cm; } .mc7 { width: 1.9cm; }
+    .nc1 { width: 4.0cm; } .nc2 { width: 2.3cm; } .nc3 { width: 1.9cm; }
+    .nc4 { width: 0.9cm; } .nc5 { width: 1.8cm; } .nc6 { width: 3.9cm; }
+
+    .dcol { width: 1.0cm; }
+
+    .startdate-table {
+      border-collapse: collapse;
+      mso-border-top-alt: solid windowtext .5pt;
+      mso-border-left-alt: solid windowtext .5pt;
+    }
+    .startdate-table td {
+      border: none;
+      border-right: solid #000 .5pt;
+      border-bottom: solid #000 .5pt;
+      mso-border-right-alt: solid windowtext .5pt;
+      mso-border-bottom-alt: solid windowtext .5pt;
+      padding: 16px 8px;
+      background-color: #d9d9d9;
+      mso-background-source: auto;
+      mso-pattern: auto;
+    }
+
+    .pq-title td { border: none; text-align: center; font-size: 15pt; font-weight: bold; padding-bottom: 6px; }
+
+    .sig-table { margin-top: 4px; }
+    .sig-table td { border: none; padding: 2px 8px; vertical-align: bottom; }
+    .sig-line { display: inline-block; border-bottom: 1px solid #000; width: 220px; mso-border-bottom-alt: solid #000 .5pt; }
+
+    .body-text { margin: 0 0 8pt 0; text-align: justify; }
+
+    .clause { margin: 0 0 6px 0; text-align: justify; font-size: 10pt; }
+
+    .section-title { font-weight: bold; margin: 10px 0 4px 0; page-break-after: avoid; }
+
+    .additional-terms { page-break-inside: avoid; }
+    .additional-terms .clause { margin-left: 1cm; }
+
+    p.tbl-gap { margin: 0; font-size: 8pt; line-height: 8pt; mso-line-height-rule: exactly; }
+
+    p.page-break { page-break-before: always; margin: 0; font-size: 1pt; line-height: 1pt; mso-line-height-rule: exactly; }
+
+    .ntd { background-color: #ffff00; font-size: 9pt; }
+
+    p.MsoFooter, .MsoFooter { margin: 0; font-family: Arial, sans-serif; font-size: 8pt; color: #444; mso-pagination: widow-orphan; }
+  </style>
+</head>
+
+<body>
+<div class="WordSection1">
+
+  <table class="header-table">
+    <tr>
+      <td class="header-logo"><img src="{!logoDataUri}" style="width:160px;"/></td>
+      <td class="header-title"><apex:outputText escape="false" value="{!content['TITLE']}"/></td>
+      <td style="width:30px; border:none;"></td>
+    </tr>
+  </table>
+  <div class="header-rule">&nbsp;</div>
+
+  <p class="body-text"><apex:outputText escape="false" value="{!content['OPENING']}"/></p>
+
+  <p class="clause">1.&nbsp;&nbsp;&nbsp;<apex:outputText escape="false" value="{!content['CLAUSE_1']}"/></p>
+  <p class="clause">2.&nbsp;&nbsp;&nbsp;<apex:outputText escape="false" value="{!content['CLAUSE_2']}"/></p>
+  <p class="clause">3.&nbsp;&nbsp;&nbsp;<apex:outputText escape="false" value="{!content['CLAUSE_3']}"/></p>
+  <p class="clause">4.&nbsp;&nbsp;&nbsp;<apex:outputText escape="false" value="{!content['CLAUSE_4']}"/></p>
+  <p class="clause">5.&nbsp;&nbsp;&nbsp;<apex:outputText escape="false" value="{!content['CLAUSE_5']}"/></p>
+
+  <p class="body-text"><apex:outputText escape="false" value="{!SUBSTITUTE(content['ACKNOWLEDGED'], 'ACKNOWLEDGED AND AGREED', '<strong>ACKNOWLEDGED AND AGREED</strong>')}"/></p>
+
+  <table class="sig-table">
+    <tr>
+      <td style="width:50%; border:none;"><strong><apex:outputText value="{!Quote.Account.Name}"/></strong></td>
+      <td style="width:50%; border:none;"><strong><apex:outputText escape="false" value="{!content['COMPANY_NAME']}"/></strong></td>
+    </tr>
+    <tr>
+      <td style="border:none;">Per:&nbsp;<span class="sig-line">&nbsp;</span></td>
+      <td style="border:none;">Per:&nbsp;<span class="sig-line">&nbsp;</span></td>
+    </tr>
+    <tr>
+      <td style="border:none;">Name:&nbsp;<span class="sig-line">&nbsp;</span></td>
+      <td style="border:none;">Name:&nbsp;<span class="sig-line">&nbsp;</span></td>
+    </tr>
+    <tr>
+      <td style="border:none;">Title:&nbsp;<span class="sig-line">&nbsp;</span></td>
+      <td style="border:none;">Title:&nbsp;<span class="sig-line">&nbsp;</span></td>
+    </tr>
+    <tr>
+      <td style="border:none;">Signature Date:&nbsp;<span class="sig-line">&nbsp;</span></td>
+      <td style="border:none;">Signature Date:&nbsp;<span class="sig-line">&nbsp;</span></td>
+    </tr>
+  </table>
+
+  <p class="page-break">&nbsp;</p>
+
+  <table class="pq-title" style="margin-top:14px;">
+    <tr><td>Product Quotation# {!quoteNumber}</td></tr>
+  </table>
+
+  <table class="startdate-table" cellspacing="0" cellpadding="0">
+    <tr>
+      <td style="width:55%">
+        <strong>Est. Term start date:</strong><br/>
+        <span style="font-size:8pt;">(a/k/a &#8220;Commencement Date&#8221; or &#8220;Service Effective Date&#8221;)</span>
+      </td>
+      <td align="center">
+        ____________________________________________<br/>
+        <span style="font-size:8pt;">(written in long format)</span>
+      </td>
+    </tr>
+  </table>
+
+  <p class="tbl-gap">&nbsp;</p>
+
+  <table class="svc-table" cellspacing="0" cellpadding="0">
+    <colgroup>
+      <col class="mc1"/><col class="mc2"/><col class="mc3"/><col class="mc4"/><col class="mc5"/>
+      <apex:outputPanel layout="none" rendered="{!showDiscount}"><col class="dcol"/></apex:outputPanel>
+      <col class="mc6"/><col class="mc7"/>
+    </colgroup>
+
+    <tr><td colspan="{!IF(showDiscount,'8','7')}" class="band-orange-cell"><span class="band-hide">Data Centre Services</span></td></tr>
+    <tr><td colspan="{!IF(showDiscount,'8','7')}" class="band-teal-cell"><span class="band-hide">Monthly Recurring Charges</span></td></tr>
+    <tr class="svc-colhdr">
+      <td class="mc1" align="left">Product / Services Name</td>
+      <td class="mc2" align="center">Type of Services</td>
+      <td class="mc3" align="center">Type of Service Order</td>
+      <td class="mc4" align="center">Qty</td>
+      <td class="mc5" align="center">Sales Price</td>
+      <apex:outputPanel layout="none" rendered="{!showDiscount}"><td class="dcol" align="center">Discount</td></apex:outputPanel>
+      <td class="mc6" align="center">Monthly Recurring Charges (MRC)</td>
+      <td class="mc7" align="center">Service Term (in months)</td>
+    </tr>
+
+    <apex:repeat value="{!mrcLines}" var="li">
+      <tr>
+        <td class="mc1" align="left"><apex:outputText value="{!IF(li.Is_Custom_Line_Item__c, li.Custom_Item_Name__c, li.PricebookEntry.Name)}"/></td>
+        <td class="mc2" align="center"><apex:outputText value="{!SUBSTITUTE(li.Bundle_Product__r.Name, '#', '')}"/></td>
+        <td class="mc3" align="center"><apex:outputText value="{!li.Revenue_Type__c}"/></td>
+        <td class="mc4" align="center"><apex:outputText value="{!FLOOR(li.Quantity)}"/></td>
+        <td class="mc5" align="right"><apex:outputText value="{0, number, $#,##0.00}"><apex:param value="{!li.UnitPrice}"/></apex:outputText></td>
+        <apex:outputPanel layout="none" rendered="{!showDiscount}"><td class="dcol" align="center"><apex:outputText value="{!FLOOR(li.Discount)}"/>%</td></apex:outputPanel>
+        <td class="mc6" align="right"><apex:outputText value="{0, number, $#,##0.00}"><apex:param value="{!li.MRR__c}"/></apex:outputText></td>
+        <td class="mc7" align="center"><apex:outputText value="{!FLOOR(li.Contract_Period__c)}"/></td>
+      </tr>
+    </apex:repeat>
+
+    <tr class="svc-subtotal">
+      <td colspan="5" align="right"><strong>Data Centre Services MRC Subtotal:</strong></td>
+      <apex:outputPanel layout="none" rendered="{!showDiscount}"><td class="dcol">&nbsp;</td></apex:outputPanel>
+      <td class="mc6" align="right"><apex:outputText value="{0, number, $#,##0.00}"><apex:param value="{!Quote.Total_MRR__c}"/></apex:outputText></td>
+      <td class="mc7">&nbsp;</td>
+    </tr>
+  </table>
+
+  <p class="tbl-gap">&nbsp;</p>
+
+  <table class="svc-table" cellspacing="0" cellpadding="0" style="mso-border-bottom-alt: solid windowtext .5pt;">
+    <colgroup>
+      <col class="nc1"/><col class="nc2"/><col class="nc3"/><col class="nc4"/><col class="nc5"/>
+      <apex:outputPanel layout="none" rendered="{!showDiscount}"><col class="dcol"/></apex:outputPanel>
+      <col class="nc6"/>
+    </colgroup>
+
+    <tr><td colspan="{!IF(showDiscount,'7','6')}" class="band-teal-cell"><span class="band-hide">Usage and Non-Recurring Charges</span></td></tr>
+    <tr class="svc-colhdr">
+      <td class="nc1" align="left">Product / Services Name</td>
+      <td class="nc2" align="center">Type of Services</td>
+      <td class="nc3" align="center">Type of Service Order</td>
+      <td class="nc4" align="center">Qty</td>
+      <td class="nc5" align="center">Sales Price</td>
+      <apex:outputPanel layout="none" rendered="{!showDiscount}"><td class="dcol" align="center">Discount</td></apex:outputPanel>
+      <td class="nc6" align="center">Non-Recurring Charges (NRC)</td>
+    </tr>
+
+    <apex:repeat value="{!nrcLines}" var="li">
+      <tr>
+        <td class="nc1" align="left"><apex:outputText value="{!IF(li.Is_Custom_Line_Item__c, li.Custom_Item_Name__c, li.PricebookEntry.Name)}"/></td>
+        <td class="nc2" align="center"><apex:outputText value="{!SUBSTITUTE(li.Bundle_Product__r.Name, '#', '')}"/></td>
+        <td class="nc3" align="center"><apex:outputText value="{!li.Revenue_Type__c}"/></td>
+        <td class="nc4" align="center"><apex:outputText value="{!FLOOR(li.Quantity)}"/></td>
+        <td class="nc5" align="right"><apex:outputText value="{0, number, $#,##0.00}"><apex:param value="{!li.UnitPrice}"/></apex:outputText></td>
+        <apex:outputPanel layout="none" rendered="{!showDiscount}"><td class="dcol" align="center"><apex:outputText value="{!FLOOR(li.Discount)}"/>%</td></apex:outputPanel>
+        <td class="nc6" align="right"><apex:outputText value="{0, number, $#,##0.00}"><apex:param value="{!li.Total_Price__c}"/></apex:outputText></td>
+      </tr>
+    </apex:repeat>
+
+    <tr class="svc-subtotal">
+      <td colspan="5" align="right"><strong>Data Centre Services NRC Subtotal:</strong></td>
+      <apex:outputPanel layout="none" rendered="{!showDiscount}"><td class="dcol">&nbsp;</td></apex:outputPanel>
+      <td class="nc6" align="right"><apex:outputText value="{0, number, $#,##0.00}"><apex:param value="{!Quote.OTC__c}"/></apex:outputText></td>
+    </tr>
+  </table>
+
+  <p class="tbl-gap">&nbsp;</p>
+
+  <div class="additional-terms">
+    <p class="section-title">Additional Terms</p>
+    <p class="clause">1.&nbsp;&nbsp;&nbsp;<apex:outputText escape="false" value="{!content['ADDITIONAL_TERM_1']}"/></p>
+    <p class="clause">2.&nbsp;&nbsp;&nbsp;<apex:outputText escape="false" value="{!content['ADDITIONAL_TERM_2']}"/></p>
+  </div>
+
+  <p><span class="ntd"><apex:outputText escape="false" value="{!content['NTD']}"/></span></p>
+
+</div>
+
+  <div style="mso-element:footer;" id="f1">
+    <p class="MsoFooter"><apex:outputText escape="false" value="{!content['FOOTER_VERSION']}"/><span style='mso-tab-count:1 alignment:right'>&nbsp;</span>Page <span style='mso-element:field-begin'></span>PAGE<span style='mso-element:field-separator'></span><span style='mso-element:field-end'></span> of <span style='mso-element:field-begin'></span>NUMPAGES<span style='mso-element:field-separator'></span><span style='mso-element:field-end'></span></p>
+    <p class="MsoFooter" style="text-align:right;"><apex:outputText escape="false" value="{!content['COPYRIGHT']}"/></p>
+  </div>
+</body>
+</html>
+</apex:page>

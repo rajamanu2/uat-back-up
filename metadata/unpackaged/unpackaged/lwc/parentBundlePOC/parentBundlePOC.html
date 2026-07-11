@@ -1,0 +1,68 @@
+<template>
+    <lightning-card title="Bundle Product Selection">
+
+        <lightning-accordion allow-multiple-sections-open>
+
+            <template for:each={bundles} for:item="bundle">
+                <lightning-accordion-section 
+                    key={bundle.Id} 
+                    name={bundle.Id} 
+                    label={bundle.Name}>
+
+                    <div class="slds-grid slds-p-around_small slds-text-title_caps slds-border_bottom">
+                        <div class="slds-col slds-size_1-of-12"></div>
+                        <div class="slds-col slds-size_4-of-12">Product</div>
+                        <div class="slds-col slds-size_3-of-12">Price</div>
+                        <div class="slds-col slds-size_2-of-12">Quantity</div>
+                    </div>
+
+                    <template for:each={bundle.children} for:item="child">
+                        <div key={child.Id} class="slds-grid slds-p-around_small slds-border_bottom slds-align-middle">
+
+                            <div class="slds-col slds-size_1-of-12">
+                                <lightning-input 
+                                    type="checkbox"
+                                    data-id={child.Id}
+                                    checked={child.isSelected}
+                                    onchange={handleCheck}>
+                                </lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_4-of-12 slds-p-top_xx-small">
+                                {child.Name}
+                            </div>
+
+                            <div class="slds-col slds-size_3-of-12 slds-p-top_xx-small">
+                                <lightning-formatted-number value={child.price} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                            </div>
+
+                            <div class="slds-col slds-size_2-of-12">
+                                <lightning-input 
+                                    type="number"
+                                    variant="label-hidden"
+                                    min="1"
+                                    data-id={child.Id}
+                                    value={child.quantity}
+                                    disabled={child.disabled}
+                                    onchange={handleQty}>
+                                </lightning-input>
+                            </div>
+
+                        </div>
+                    </template>
+
+                </lightning-accordion-section>
+            </template>
+
+        </lightning-accordion>
+
+        <div class="slds-p-around_medium slds-align_absolute-center">
+            <lightning-button 
+                variant="brand"
+                label="Add to Quote"
+                onclick={handleInsert}>
+            </lightning-button>
+        </div>
+
+    </lightning-card>
+</template>

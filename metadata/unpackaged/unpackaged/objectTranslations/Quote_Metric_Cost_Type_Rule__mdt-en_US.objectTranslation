@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Quote Metric Cost Type Rule</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Quote Metric Cost Type Rules</value>
+    </caseValues>
+    <fields>
+        <label><!-- Active --></label>
+        <name>Active__c</name>
+    </fields>
+    <fields>
+        <label><!-- Cost Type Key --></label>
+        <name>Cost_Type_Key__c</name>
+    </fields>
+    <fields>
+        <label><!-- Metric Bucket --></label>
+        <name>Metric_Bucket__c</name>
+        <picklistValues>
+            <masterLabel>MRR</masterLabel>
+            <translation><!-- MRR --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>NRC</masterLabel>
+            <translation><!-- NRC --></translation>
+        </picklistValues>
+    </fields>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

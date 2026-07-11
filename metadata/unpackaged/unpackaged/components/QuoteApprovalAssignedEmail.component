@@ -1,0 +1,101 @@
+<apex:component controller="QuoteApprovalAssignedEmailController" access="global">
+    <apex:attribute name="recordId" type="Id" description="Quote Id" assignTo="{!quoteId}" />
+    <apex:attribute name="recipientName" type="String" description="Email recipient name" />
+
+    <p style="margin:0 0 24px 0;">Hello {!recipientName},</p>
+
+    <table style="border-collapse:collapse;margin-bottom:24px;">
+        <tr>
+            <td style="padding:2px 14px 2px 0;">Quote Number:</td>
+            <td style="padding:2px 0;"><a href="{!quoteUrl}">{!quoteNumber}</a></td>
+        </tr>
+        <tr>
+            <td style="padding:2px 14px 2px 0;">Quote Name:</td>
+            <td style="padding:2px 0;">{!quoteName}</td>
+        </tr>
+        <tr>
+            <td style="padding:2px 14px 2px 0;">Account Owner:</td>
+            <td style="padding:2px 0;">{!accountOwnerName}</td>
+        </tr>
+        <tr>
+            <td style="padding:2px 14px 2px 0;">Quote Owner:</td>
+            <td style="padding:2px 0;">{!quoteOwnerName}</td>
+        </tr>
+        <tr>
+            <td style="padding:2px 14px 2px 0;">Opportunity Number:</td>
+            <td style="padding:2px 0;"><a href="{!opportunityUrl}">{!opportunityNumber}</a></td>
+        </tr>
+        <tr>
+            <td style="padding:2px 14px 2px 0;">Opportunity Name:</td>
+            <td style="padding:2px 0;">{!opportunityName}</td>
+        </tr>        
+        <tr>
+            <td style="padding:2px 14px 2px 0;">Region:</td>
+            <td style="padding:2px 0;">{!region}</td>
+        </tr>
+    </table>
+
+    <p style="margin:0 0 8px 0;">Note: If you are copied on this email, you are listed as the Approver for the above quote.</p>
+    <p style="margin:0 0 24px 0;">To approve or reject this item, click <a href="{!approvalUrl}">this link</a></p>
+    <p style="margin:0 0 24px 0;"><strong>Quote#:</strong> <a href="{!quoteUrl}">{!quoteNumber}</a>.</p>
+
+    <apex:outputPanel rendered="{!hasQuoteLines}">
+        <table style="border-collapse:collapse;margin-top:0;margin-bottom:30px;">
+            <thead>
+                <tr>
+                    <th style="border:1px solid #bfbfbf;padding:4px 8px;font-weight:bold;background:#f3f3f3;">Quote Lines</th>
+                    <th style="border:1px solid #bfbfbf;padding:4px 8px;font-weight:bold;background:#f3f3f3;">Total MRR</th>
+                    <th style="border:1px solid #bfbfbf;padding:4px 8px;font-weight:bold;background:#f3f3f3;">Net MRR</th>
+                    <th style="border:1px solid #bfbfbf;padding:4px 8px;font-weight:bold;background:#f3f3f3;">Term(Months)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!summaryRows}" var="summary">
+                    <tr>
+                        <td style="border:1px solid #bfbfbf;padding:4px 8px;">{!summary.category}</td>
+                        <td style="border:1px solid #bfbfbf;padding:4px 8px;">
+                            <apex:outputText value="{0, number, currency}">
+                                <apex:param value="{!summary.totalMrr}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="border:1px solid #bfbfbf;padding:4px 8px;">
+                            <apex:outputText value="{0, number, currency}">
+                                <apex:param value="{!summary.netMrr}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="border:1px solid #bfbfbf;padding:4px 8px;">
+                            <apex:outputText value="{0, number, 0}">
+                                <apex:param value="{!summary.term}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+
+        <table style="border-collapse:collapse;margin-top:0;margin-bottom:30px;">
+            <thead>
+                <tr>
+                    <th style="border:1px solid #bfbfbf;padding:4px 8px;font-weight:bold;background:#f3f3f3;">Product</th>
+                    <th style="border:1px solid #bfbfbf;padding:4px 8px;font-weight:bold;background:#f3f3f3;">Unit Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!lineRows}" var="line">
+                    <tr>
+                        <td style="border:1px solid #bfbfbf;padding:4px 8px;">{!line.productName}</td>
+                        <td style="border:1px solid #bfbfbf;padding:4px 8px;">
+                            <apex:outputText value="{0, number, currency}">
+                                <apex:param value="{!line.unitPrice}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+    </apex:outputPanel>
+    <p style="margin:0;">
+        Thanks,<br/>
+        QuData Centres
+    </p>
+</apex:component>

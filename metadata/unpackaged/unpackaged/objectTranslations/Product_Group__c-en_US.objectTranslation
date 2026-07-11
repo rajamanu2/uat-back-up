@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Product Group</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Product Groups</value>
+    </caseValues>
+    <fields>
+        <label><!-- Bundle Product --></label>
+        <name>Bundle_Product__c</name>
+        <relationshipLabel><!-- Product Groups --></relationshipLabel>
+    </fields>
+    <fields>
+        <label><!-- Sequence --></label>
+        <name>Sequence__c</name>
+    </fields>
+    <layouts>
+        <layout>Product Group Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

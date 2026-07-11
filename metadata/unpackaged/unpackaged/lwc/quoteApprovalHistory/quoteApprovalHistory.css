@@ -1,0 +1,342 @@
+.approval-list {
+    background: #fff;
+    border: 1px solid #c9d3df;
+    border-radius: 4px;
+    overflow: visible;
+}
+
+.approval-comments {
+    background: #fff;
+    border: 1px solid #c9d3df;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.quote-comments-toggle {
+    align-items: center;
+    background: #fff;
+    border: 0;
+    border-bottom: 1px solid #d8dde6;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    min-height: 3rem;
+    padding: 0.5rem 0.625rem;
+    text-align: left;
+    width: 100%;
+}
+
+.quote-comments-toggle:hover {
+    background: #f7fbff;
+}
+
+.quote-comments-main {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.quote-comments-count {
+    background: #eef4ff;
+    border: 1px solid #cfe0ff;
+    border-radius: 1rem;
+    color: #16325c;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    padding: 0 0.6rem;
+    white-space: nowrap;
+}
+
+.comments-title {
+    color: #080707;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35rem;
+}
+
+.comment-table-wrap {
+    overflow-x: auto;
+}
+
+.work-item-comment-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+    min-width: 900px;
+}
+
+.work-item-comment-table thead th {
+    background: #f3f3f3;
+    border-bottom: 1px solid #c9c9c9;
+    border-right: 1px solid #d8dde6;
+    color: #181818;
+    font-weight: 700;
+    height: 2.25rem;
+    padding: 0.375rem 0.625rem;
+    white-space: nowrap;
+}
+
+.work-item-comment-table tbody td {
+    border-bottom: 1px solid #d8dde6;
+    border-right: 1px solid #e3e8ef;
+    color: #24364b;
+    height: 2.5rem;
+    padding: 0.45rem 0.625rem;
+    vertical-align: top;
+}
+
+.work-item-comment-table tbody tr:nth-child(odd) td {
+    background: #edf4ff;
+}
+
+.work-item-comment-table .stage-cell {
+    color: #16325c;
+    font-weight: 700;
+    min-width: 10rem;
+}
+
+.work-item-comment-table .comment-message-cell {
+    min-width: 18rem;
+    white-space: normal;
+}
+
+.work-item-comment-table .comment-message-cell div {
+    line-height: 1.35rem;
+    max-height: 5.4rem;
+    overflow: auto;
+    white-space: pre-wrap;
+}
+
+.status-pill {
+    border-radius: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.2rem;
+    padding: 0 0.5rem;
+}
+
+.status-approved {
+    background: #e3fcef;
+    color: #0b6b43;
+}
+
+.status-rejected {
+    background: #fde7e9;
+    color: #ba0517;
+}
+
+.status-pending {
+    background: #fff4d6;
+    color: #8c4b02;
+}
+
+.status-canceled,
+.status-neutral {
+    background: #f3f3f3;
+    color: #514f4d;
+}
+
+.list-header {
+    align-items: center;
+    border-bottom: 1px solid #d8dde6;
+    display: flex;
+    justify-content: flex-start;
+    min-height: 3rem;
+    padding: 0.5rem 0.625rem;
+    position: relative;
+}
+
+.list-title {
+    align-items: center;
+    color: #16325c;
+    display: flex;
+    font-size: 1rem;
+    font-weight: 700;
+    gap: 0.5rem;
+}
+
+.object-label {
+    color: #181818;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+}
+
+.list-view-button {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #747474;
+    color: #080707;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1.25rem;
+    font-weight: 700;
+    gap: 0.25rem;
+    line-height: 1.4rem;
+    margin: 0;
+    padding: 0 0 0.25rem;
+}
+
+.title-icon {
+    --slds-c-icon-color-background: #ff5d2e;
+}
+
+.list-view-menu {
+    background: #fff;
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    left: 3.5rem;
+    position: absolute;
+    top: 3.7rem;
+    width: 38rem;
+    z-index: 9000;
+}
+
+.search-shell {
+    align-items: center;
+    display: flex;
+    padding: 0.5rem;
+    position: relative;
+}
+
+.search-input {
+    border: 2px solid #0176d3;
+    border-radius: 4px;
+    box-shadow: 0 0 3px #0176d3;
+    font-size: 0.9rem;
+    height: 2.5rem;
+    padding: 0 2.25rem 0 0.75rem;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    right: 1.25rem;
+}
+
+.menu-heading {
+    color: #181818;
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0.5rem 0.75rem;
+}
+
+.bottom-heading {
+    padding-bottom: 0.875rem;
+}
+
+.menu-option {
+    align-items: center;
+    background: #fff;
+    border: 0;
+    color: #181818;
+    cursor: pointer;
+    display: flex;
+    font-size: 0.875rem;
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    text-align: left;
+    width: 100%;
+}
+
+.menu-option:hover,
+.menu-option.selected {
+    background: #f3f8ff;
+    outline: 2px solid #0176d3;
+    outline-offset: -2px;
+}
+
+.check-slot {
+    display: inline-flex;
+    justify-content: center;
+    margin-right: 0.75rem;
+    width: 1.25rem;
+}
+
+.item-count {
+    color: #5f6a7d;
+    font-size: 0.75rem;
+    padding: 0.45rem 0.625rem 0.25rem;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.approval-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+    min-width: 1320px;
+}
+
+.approval-table thead th {
+    background: #f3f3f3;
+    border-bottom: 1px solid #c9c9c9;
+    border-right: 1px solid #d8dde6;
+    color: #181818;
+    font-weight: 700;
+    height: 2.25rem;
+    padding: 0.375rem 0.625rem;
+    white-space: nowrap;
+}
+
+.approval-table tbody td {
+    border-bottom: 1px solid #d8dde6;
+    border-right: 1px solid #e3e8ef;
+    color: #24364b;
+    height: 2.375rem;
+    padding: 0.375rem 0.625rem;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.approval-table tbody td.comment-cell {
+    max-width: 22rem;
+    white-space: normal;
+}
+
+.approval-table tbody td.comment-cell div {
+    max-height: 4.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.review-comments {
+    display: block;
+    margin-top: 1rem;
+}
+
+.approval-table tbody tr.row-tint td {
+    background: #edf4ff;
+}
+
+.approval-table a {
+    color: #0176d3;
+}
+
+.row-actions {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.row-actions .slds-button {
+    line-height: 1.4rem;
+    min-height: 1.75rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.empty-state {
+    min-height: 4rem;
+    color: #706e6b;
+}
+
+@media (max-width: 48rem) {
+    .quote-comments-count {
+        display: none;
+    }
+}

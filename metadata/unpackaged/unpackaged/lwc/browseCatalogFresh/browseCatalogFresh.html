@@ -1,0 +1,657 @@
+<template>
+  <div class={browseCatalogShellClass}>
+    <div class={catalogSurfaceClass}>
+      <div class="catalog-header">
+        <div class="catalog-toolbar">
+          <div class="toolbar-left">
+            <div class="catalog-tabs">
+              <button
+                type="button"
+                class={catalogTabClass}
+                data-tab="catalog"
+                onclick={handleCatalogTabChange}
+              >
+                Catalog
+              </button>
+              <button
+                type="button"
+                class={customTabClass}
+                data-tab="custom"
+                onclick={handleCatalogTabChange}
+              >
+                Custom
+              </button>
+            </div>
+
+            <template if:true={isCatalogTab}>
+              <div class="inline-hierarchy-filters">
+                <label class="inline-filter-select">
+                  <span class="inline-filter-label">L1</span>
+                  <select
+                    class="inline-filter-input"
+                    aria-label="L1 filter"
+                    value={selectedL1FilterValue}
+                    data-field="l1"
+                    onchange={handleInlineHierarchyFilterChange}
+                  >
+                    <template for:each={l1FilterOptions} for:item="option">
+                      <option key={option.value} value={option.value}>{option.label}</option>
+                    </template>
+                  </select>
+                </label>
+
+                <label class="inline-filter-select">
+                  <span class="inline-filter-label">L2</span>
+                  <select
+                    class="inline-filter-input"
+                    aria-label="L2 filter"
+                    value={selectedL2FilterValue}
+                    data-field="l2"
+                    onchange={handleInlineHierarchyFilterChange}
+                  >
+                    <template for:each={l2FilterOptions} for:item="option">
+                      <option key={option.value} value={option.value}>{option.label}</option>
+                    </template>
+                  </select>
+                </label>
+
+                <label class="inline-filter-select">
+                  <span class="inline-filter-label">L3</span>
+                  <select
+                    class="inline-filter-input"
+                    aria-label="L3 filter"
+                    value={selectedL3FilterValue}
+                    data-field="l3"
+                    onchange={handleInlineHierarchyFilterChange}
+                  >
+                    <template for:each={l3FilterOptions} for:item="option">
+                      <option key={option.value} value={option.value}>{option.label}</option>
+                    </template>
+                  </select>
+                </label>
+              </div>
+            </template>
+          </div>
+
+          <template if:true={isCatalogTab}>
+            <label class="search-box search-box--product">
+              <lightning-icon icon-name="utility:search" size="x-small"></lightning-icon>
+              <input
+                type="search"
+                placeholder="Search all products"
+                value={searchInputTerm}
+                oninput={handleSearchChange}
+              />
+            </label>
+          </template>
+        </div>
+
+        <datalist id="browse-catalog-custom-hierarchy-values">
+          <template for:each={customHierarchyValueOptions} for:item="option">
+            <option key={option} value={option}></option>
+          </template>
+        </datalist>
+      </div>
+
+      <template if:true={isLoading}>
+        <div class="loading-container">
+          <lightning-spinner alternative-text="Loading products..."></lightning-spinner>
+        </div>
+      </template>
+
+      <template if:false={isLoading}>
+        <template if:true={isCustomTab}>
+          <div class="product-list product-list--custom">
+            <article class="custom-item-card">
+              <div class="custom-item-hero custom-item-hero--compact">
+                <div class="custom-item-hero-copy">
+                  <p class="custom-item-kicker">Custom Line Item</p>
+                </div>
+              </div>
+
+              <div class="custom-layout">
+                <div class="custom-layout-main">
+                  <div class="custom-accordion-list">
+                    <details
+                      class="custom-accordion"
+                      data-section="details"
+                      ontoggle={handleCustomSectionToggle}
+                      open={isCustomDetailsSectionActive}
+                    >
+                      <summary
+                        class="custom-accordion-summary"
+                        data-section="details"
+                        onclick={handleCustomSectionNavigation}
+                      >
+                        <span class="custom-accordion-toggle">{customDetailsToggleSymbol}</span>
+                        <div class="custom-accordion-heading">
+                          <span class="custom-section-step">01</span>
+                          <div class="custom-accordion-copy">
+                            <h3>Item Details</h3>
+                          </div>
+                        </div>
+                      </summary>
+
+                      <div class="custom-accordion-body">
+                        <div class="custom-form-fields custom-form-fields--stacked">
+                          <label class="custom-field custom-field--wide">
+                            <span class="custom-field-label">
+                              Name
+                              <abbr class="custom-required" title="required">*</abbr>
+                            </span>
+                            <input
+                              class="custom-field-input"
+                              type="text"
+                              value={customItemName}
+                              data-field="name"
+                              readonly
+                              placeholder={customItemName}
+                              required
+                              aria-required="true"
+                              oninput={handleCustomItemFieldChange}
+                            />
+                          </label>
+
+                          <label class="custom-field custom-field--wide">
+                            <span class="custom-field-label">Description</span>
+                            <textarea
+                              class="custom-field-input custom-field-textarea"
+                              value={customItemDescription}
+                              data-field="description"
+                              placeholder="Add a short description for the custom item"
+                              oninput={handleCustomItemFieldChange}
+                            ></textarea>
+                          </label>
+                        </div>
+                      </div>
+                    </details>
+
+                    <details
+                      class="custom-accordion"
+                      data-section="classification"
+                      ontoggle={handleCustomSectionToggle}
+                      open={isCustomClassificationSectionActive}
+                    >
+                      <summary
+                        class="custom-accordion-summary"
+                        data-section="classification"
+                        onclick={handleCustomSectionNavigation}
+                      >
+                        <span class="custom-accordion-toggle">{customClassificationToggleSymbol}</span>
+                        <div class="custom-accordion-heading">
+                          <span class="custom-section-step">02</span>
+                          <div class="custom-accordion-copy">
+                            <h3>Classification</h3>
+                          </div>
+                        </div>
+                      </summary>
+
+                      <div class="custom-accordion-body">
+                        <div class="custom-form-fields custom-form-fields--stacked">
+                          <div class="custom-hierarchy-direct-grid">
+                            <label class="custom-field">
+                              <span class="custom-field-label">L2</span>
+                              <span class="custom-field-input custom-field-input--select">
+                                <select
+                                  value={selectedCustomL2Value}
+                                  data-field="l2"
+                                  onchange={handleDirectCustomHierarchyChange}
+                                >
+                                  <template for:each={customL2Options} for:item="option">
+                                    <option key={option.value} value={option.value}>{option.label}</option>
+                                  </template>
+                                </select>
+                              </span>
+                            </label>
+
+                            <label class="custom-field">
+                              <span class="custom-field-label">L3</span>
+                              <span class="custom-field-input custom-field-input--select">
+                                <select
+                                  value={selectedCustomL3Value}
+                                  data-field="l3"
+                                  onchange={handleDirectCustomHierarchyChange}
+                                >
+                                  <template for:each={customL3Options} for:item="option">
+                                    <option key={option.value} value={option.value}>{option.label}</option>
+                                  </template>
+                                </select>
+                              </span>
+                            </label>
+
+                            <label class="custom-field">
+                              <span class="custom-field-label">L4</span>
+                              <span class="custom-field-input custom-field-input--select">
+                                <select
+                                  value={selectedCustomL4Value}
+                                  data-field="l4"
+                                  onchange={handleDirectCustomHierarchyChange}
+                                >
+                                  <template for:each={customL4Options} for:item="option">
+                                    <option key={option.value} value={option.value}>{option.label}</option>
+                                  </template>
+                                </select>
+                              </span>
+                            </label>
+                          </div>
+
+                          <label class="custom-field custom-field--wide">
+                            <span class="custom-field-label">Cost Type</span>
+                            <span class="custom-field-input custom-field-input--select">
+                              <select
+                                value={customItemCostType}
+                                data-field="costType"
+                                onchange={handleCustomItemFieldChange}
+                              >
+                                <option value="">Select cost type</option>
+                                <template for:each={customCostTypeOptions} for:item="option">
+                                  <option key={option.value} value={option.value}>{option.label}</option>
+                                </template>
+                              </select>
+                            </span>
+                          </label>
+                        </div>
+                      </div>
+                    </details>
+
+                    <details
+                      class="custom-accordion"
+                      data-section="commercials"
+                      ontoggle={handleCustomSectionToggle}
+                      open={isCustomCommercialsSectionActive}
+                    >
+                      <summary
+                        class="custom-accordion-summary"
+                        data-section="commercials"
+                        onclick={handleCustomSectionNavigation}
+                      >
+                        <span class="custom-accordion-toggle">{customCommercialsToggleSymbol}</span>
+                        <div class="custom-accordion-heading">
+                          <span class="custom-section-step">03</span>
+                          <div class="custom-accordion-copy">
+                            <h3>Commercials</h3>
+                          </div>
+                        </div>
+                      </summary>
+
+                      <div class="custom-accordion-body">
+                        <div class="custom-form-fields custom-form-fields--metrics">
+                          <label class="custom-field">
+                            <span class="custom-field-label">Sales Price</span>
+                            <input
+                              class="custom-field-input custom-field-input--readonly"
+                              type="text"
+                              value={customItemCalculatedSalesPriceDisplay}
+                              placeholder=""
+                              readonly
+                              aria-readonly="true"
+                            />
+                          </label>
+
+                          <label class="custom-field">
+                            <span class="custom-field-label">Vendor Cost</span>
+                            <input
+                              class="custom-field-input"
+                              type="text"
+                              inputmode="decimal"
+                              value={customItemVendorCost}
+                              data-field="vendorCost"
+                              placeholder="0.00"
+                              oninput={handleCustomItemFieldChange}
+                              onblur={handleCustomDecimalFieldBlur}
+                            />
+                          </label>
+
+                          <label class="custom-field">
+                            <span class="custom-field-label">Markup %</span>
+                            <input
+                              class="custom-field-input"
+                              type="text"
+                              inputmode="decimal"
+                              value={customItemMarkupPercent}
+                              data-field="markupPercent"
+                              placeholder="0.00"
+                              oninput={handleCustomItemFieldChange}
+                              onblur={handleCustomDecimalFieldBlur}
+                            />
+                          </label>
+
+                          <label class="custom-field">
+                            <span class="custom-field-label">Quantity</span>
+                            <input
+                              class="custom-field-input"
+                              type="number"
+                              step="1"
+                              min="1"
+                              value={customItemQuantity}
+                              data-field="quantity"
+                              placeholder="1"
+                              oninput={handleCustomItemFieldChange}
+                            />
+                          </label>
+
+                          <label class="custom-field">
+                            <span class="custom-field-label">Term (Months)</span>
+                            <input
+                              class="custom-field-input"
+                              type="number"
+                              step="1"
+                              min="1"
+                              value={customItemContractPeriod}
+                              data-field="contractPeriod"
+                              placeholder="Enter term"
+                              oninput={handleCustomItemFieldChange}
+                            />
+                          </label>
+                        </div>
+                      </div>
+                    </details>
+
+                    <details
+                      class="custom-accordion"
+                      data-section="files"
+                      ontoggle={handleCustomSectionToggle}
+                      open={isCustomFilesSectionActive}
+                    >
+                      <summary
+                        class="custom-accordion-summary"
+                        data-section="files"
+                        onclick={handleCustomSectionNavigation}
+                      >
+                        <span class="custom-accordion-toggle">{customFilesToggleSymbol}</span>
+                        <div class="custom-accordion-heading">
+                          <span class="custom-section-step">04</span>
+                          <div class="custom-accordion-copy">
+                            <h3>Supporting Document</h3>
+                          </div>
+                        </div>
+                      </summary>
+
+                      <div class="custom-accordion-body">
+                        <div class="custom-upload-panel">
+                          <p class="custom-upload-caption custom-upload-caption--simple">
+                            Optional: upload the latest commercial proof for review.
+                          </p>
+                          <lightning-file-upload
+                            record-id={recordId}
+                            multiple
+                            onuploadfinished={handleCustomItemUploadFinished}
+                          ></lightning-file-upload>
+                          <template if:true={hasUploadedCustomFiles}>
+                            <div class="custom-file-list">
+                              <template for:each={uploadedCustomFiles} for:item="file">
+                                <span key={file.documentId} class="custom-file-pill">{file.name}</span>
+                              </template>
+                            </div>
+                          </template>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+
+                </div>
+              </div>
+
+              <template if:true={hasInvalidCustomItem}>
+                <div class="custom-notice custom-notice--warning">
+                  Complete the required custom line item fields before saving.
+                </div>
+              </template>
+            </article>
+          </div>
+        </template>
+
+        <template if:true={showCatalogSelectionList}>
+          <div class="product-list product-list--catalog">
+            <template if:true={hasFilteredProducts}>
+              <template for:each={paginatedProducts} for:item="product">
+                <article
+                  key={product.id}
+                  class={product.cardClass}
+                  data-product-id={product.id}
+                  onclick={handleProductCardClick}
+                >
+                  <div class={product.rowClass}>
+                    <div class="product-main">
+                      <template if:true={product.showSelection}>
+                        <label class="product-selector" aria-label={product.name}>
+                          <input
+                            type="checkbox"
+                            checked={product.isSelected}
+                            data-product-id={product.id}
+                            onchange={handleSelectionChange}
+                          />
+                        </label>
+                      </template>
+
+                      <div class="product-copy">
+                        <div class="product-title-line">
+                          <h3>{product.name}</h3>
+                          <p class="product-type">{product.typeLabel}</p>
+                        </div>
+                        <template if:true={product.hasHierarchyBadges}>
+                          <div class="product-hierarchy">
+                            <template for:each={product.hierarchyBadges} for:item="badge">
+                              <span key={badge.key} class="hierarchy-badge">
+                                <span class="hierarchy-badge-value">{badge.value}</span>
+                              </span>
+                            </template>
+                          </div>
+                        </template>
+                      </div>
+                    </div>
+
+                    <div class="product-actions">
+                      <template if:true={product.showTermInput}>
+                        <label class="term-control" aria-label={product.name}>
+                          <span class="term-label">Term</span>
+                          <input
+                            type="text"
+                            class="term-input"
+                            inputmode="numeric"
+                            placeholder=""
+                            value={product.contractPeriod}
+                            data-product-id={product.id}
+                            oninput={handleTermChange}
+                          />
+                        </label>
+                      </template>
+
+                      <template if:true={product.showDataCenterInput}>
+                        <label class="term-control data-center-control" aria-label={product.name}>
+                          <span class="term-label">DC</span>
+                          <select
+                            class="data-center-input"
+                            value={product.dataCenter}
+                            data-product-id={product.id}
+                            onchange={handleDataCenterChange}
+                          >
+                            <option value="">Select</option>
+                            <template for:each={product.dataCenterOptions} for:item="option">
+                              <option key={option.value} value={option.value}>{option.label}</option>
+                            </template>
+                          </select>
+                        </label>
+                      </template>
+
+                      <template if:true={product.showQuantity}>
+                        <div class="quantity-control" aria-label={product.name}>
+                          <span class="quantity-label">Qty</span>
+                          <input
+                            type="text"
+                            class="quantity-input"
+                            inputmode="numeric"
+                            value={product.quantity}
+                            data-product-id={product.id}
+                            oninput={handleQuantityChange}
+                            onclick={stopQuantityInputClick}
+                          />
+                        </div>
+
+                        <span class="unit-label">{product.unitLabel}</span>
+                      </template>
+
+                      <template if:true={product.showSettings}>
+                        <button
+                          type="button"
+                          class={product.settingsButtonClass}
+                          title={product.settingsTitle}
+                          data-product-id={product.id}
+                          onclick={handleSettingsClick}
+                        >
+                          <lightning-icon icon-name="utility:settings" size="x-small"></lightning-icon>
+                          <span class="settings-button-label">Configure</span>
+                        </button>
+                      </template>
+                    </div>
+                  </div>
+                </article>
+              </template>
+            </template>
+
+            <template if:false={hasFilteredProducts}>
+              <div class="empty-state">
+                <lightning-icon icon-name="utility:search" size="small"></lightning-icon>
+                <h3>No matching products</h3>
+                <p>Try a different global search or adjust the hierarchy filters.</p>
+              </div>
+            </template>
+          </div>
+
+          <template if:true={hasFilteredProducts}>
+            <div class="catalog-pagination">
+              <span class="page-summary">{pageSummary}</span>
+              <div class="pagination-actions">
+                <button
+                  type="button"
+                  class="page-button"
+                  onclick={handlePreviousPage}
+                  disabled={previousDisabled}
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  class="page-button primary"
+                  onclick={handleNextPage}
+                  disabled={nextDisabled}
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          </template>
+        </template>
+
+        <template if:true={showStandaloneReview}>
+          <div class="product-list">
+            <section class="standalone-review-surface">
+              <div class="standalone-review-layout">
+                <div class="standalone-review-main">
+                  <div class="standalone-review-header">
+                    <div>
+                      <p class="standalone-review-kicker">Review Catalog</p>
+                      <h3 class="standalone-review-title">Standalone Products</h3>
+                    </div>
+                    <p class="standalone-review-count">
+                      {selectedStandaloneCount} item(s) selected
+                    </p>
+                  </div>
+
+                  <article class="standalone-review-group-card">
+                    <div class="standalone-review-group-toggle">
+                      <div>
+                        <h4>Standalone Products</h4>
+                        <p>{selectedStandaloneCountLabel}</p>
+                      </div>
+                      <span class="standalone-review-group-icon">-</span>
+                    </div>
+
+                    <div class="standalone-review-items">
+                      <template for:each={selectedStandaloneReviewItems} for:item="product">
+                        <div key={product.id} class="standalone-review-item-row">
+                          <div class="standalone-review-item-copy">
+                            <h5>{product.name}</h5>
+                            <template if:true={product.hasHierarchyText}>
+                              <p>{product.hierarchyText}</p>
+                            </template>
+                          </div>
+                          <div class="standalone-review-item-actions">
+                            <div class="standalone-review-item-qty">{product.summaryText}</div>
+                            <template if:true={product.hasDataCenter}>
+                              <div class="standalone-review-item-qty">{product.dataCenterText}</div>
+                            </template>
+                            <button
+                              type="button"
+                              class="standalone-review-remove-btn"
+                              title={product.removeLabel}
+                              aria-label={product.removeLabel}
+                              data-product-id={product.id}
+                              onclick={handleRemoveStandaloneReviewItem}
+                            >
+                              X
+                            </button>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
+                  </article>
+                </div>
+
+                <aside class="standalone-review-summary">
+                  <div class="standalone-summary-card">
+                    <h3 class="standalone-summary-title">Summary</h3>
+                    <div class="standalone-summary-top">
+                      <h4>Standalone Products</h4>
+                      <div class="standalone-summary-metrics">
+                        <div class="standalone-summary-metric">
+                          <span class="standalone-summary-label">Groups</span>
+                          <strong>{standaloneReviewGroupCount}</strong>
+                        </div>
+                        <div class="standalone-summary-metric">
+                          <span class="standalone-summary-label">Items</span>
+                          <strong>{selectedStandaloneCount}</strong>
+                        </div>
+                        <div class="standalone-summary-metric">
+                          <span class="standalone-summary-label">Quantity</span>
+                          <strong>{totalStandaloneReviewQuantity}</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="standalone-summary-groups">
+                      <section class="standalone-summary-group-card">
+                        <div class="standalone-summary-group-header">
+                          <h5>Standalone Products</h5>
+                          <span>{selectedStandaloneCountLabel}</span>
+                        </div>
+                        <div class="standalone-summary-group-body">
+                          <template for:each={selectedStandaloneReviewItems} for:item="product">
+                            <div key={product.id} class="standalone-summary-item-row">
+                              <span class="standalone-summary-item-name">{product.name}</span>
+                              <span class="standalone-summary-item-qty">{product.summaryText}</span>
+                              <template if:true={product.hasDataCenter}>
+                                <span class="standalone-summary-item-qty">{product.dataCenterText}</span>
+                              </template>
+                            </div>
+                          </template>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </section>
+          </div>
+        </template>
+
+        <template if:true={errorMessage}>
+          <div class="error-message">
+            <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+            <span>{errorMessage}</span>
+          </div>
+        </template>
+      </template>
+    </div>
+  </div>
+</template>

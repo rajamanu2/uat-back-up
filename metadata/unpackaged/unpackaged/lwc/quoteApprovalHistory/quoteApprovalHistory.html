@@ -1,0 +1,222 @@
+<template>
+    <template if:true={isWorkItemContext}>
+        <section class="approval-comments">
+            <button
+                class="quote-comments-toggle"
+                type="button"
+                onclick={toggleWorkItemComments}
+                aria-expanded={isWorkItemCommentsExpanded}>
+                <lightning-icon icon-name="standard:approval" size="small" class="title-icon"></lightning-icon>
+                <span class="quote-comments-main">
+                    <span class="object-label">Approval History</span>
+                    <span class="comments-title">{workItemQuoteTitle}</span>
+                </span>
+                <span class="quote-comments-count">{workItemQuoteMeta}</span>
+                <lightning-icon icon-name={workItemToggleIcon} size="x-small" alternative-text={workItemToggleLabel}></lightning-icon>
+            </button>
+
+            <template if:true={isWorkItemCommentsExpanded}>
+                <template if:true={hasCommentRows}>
+                    <div class="comment-table-wrap">
+                        <table class="slds-table work-item-comment-table" aria-label="Approval comments for selected quote">
+                            <thead>
+                                <tr>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Stage Name">Stage Name</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Status">Status</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Approver">Approver</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Date">Date</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Comments">Comments</div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={commentRows} for:item="row">
+                                    <tr key={row.rowKey}>
+                                        <td class="stage-cell">{row.approvalStageName}</td>
+                                        <td>
+                                            <span class={row.statusClass}>{row.displayWorkItemStatus}</span>
+                                        </td>
+                                        <td>{row.reviewerLabel}</td>
+                                        <td>{row.reviewedDateLabel}</td>
+                                        <td class="comment-message-cell">
+                                            <div title={row.displayComments}>{row.displayComments}</div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={hasError}>
+                <div class="slds-text-color_error slds-p-around_small">{errorMessage}</div>
+            </template>
+            <template if:false={hasCommentRows}>
+                <template if:false={hasError}>
+                    <div class="empty-state slds-align_absolute-center">
+                        No approval comments found for this quote.
+                    </div>
+                </template>
+            </template>
+        </section>
+    </template>
+
+    <template if:false={isWorkItemContext}>
+    <section class="approval-list">
+        <div class="list-header">
+            <div class="list-title">
+                <lightning-icon icon-name="standard:approval" size="small" class="title-icon"></lightning-icon>
+                <div>
+                    <div class="object-label">Approval Submissions</div>
+                    <button class="list-view-button" type="button" onclick={toggleListViewMenu} aria-expanded={isListViewMenuOpen}>
+                        <span>{selectedListViewLabel}</span>
+                        <lightning-icon icon-name="utility:down" size="xx-small"></lightning-icon>
+                    </button>
+                </div>
+            </div>
+
+            <template if:true={isListViewMenuOpen}>
+                <section class="list-view-menu" onmouseleave={closeListViewMenu}>
+                    <div class="search-shell">
+                        <input
+                            class="search-input"
+                            type="search"
+                            placeholder="Search lists..."
+                            value={listSearchTerm}
+                            oninput={handleListSearch} />
+                        <lightning-icon icon-name="utility:search" size="x-small" class="search-icon"></lightning-icon>
+                    </div>
+                    <div class="menu-heading">Recent List Views</div>
+                    <template for:each={visibleListViews} for:item="view">
+                        <button key={view.value} class={view.className} type="button" data-value={view.value} onclick={handleListViewSelect}>
+                            <span class="check-slot">
+                                <template if:true={view.selected}>
+                                    <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                                </template>
+                            </span>
+                            <span>{view.label}</span>
+                        </button>
+                    </template>
+                    <div class="menu-heading bottom-heading">All Other Lists</div>
+                </section>
+            </template>
+        </div>
+
+        <div class="item-count">{rowCountLabel}</div>
+
+        <template if:true={hasRows}>
+            <div class="table-wrap">
+                <table class="slds-table approval-table" aria-label="Approval History">
+                    <thead>
+                        <tr>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Work Item">Work Item</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Stage Name">Stage Name</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Work Item Status">Work Item Status</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Comments">Comments</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Assigned To">Assigned To</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Actions">Actions</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.rowKey} class={row.rowClass}>
+                                <td>
+                                    <a href={row.workItemUrl} target="_blank">{row.approvalWorkItemName}</a>
+                                </td>
+                                <td>{row.approvalStageName}</td>
+                                <td>{row.displayWorkItemStatus}</td>
+                                <td class="comment-cell">
+                                    <div title={row.displayComments}>{row.displayComments}</div>
+                                </td>
+                                <td>{row.assignedToName}</td>
+                                <td>
+                                    <template if:true={row.canReview}>
+                                        <div class="row-actions">
+                                            <button class="slds-button slds-button_brand" type="button" data-id={row.approvalWorkItemId} data-decision="Approved" onclick={openReviewModal}>
+                                                Approve
+                                            </button>
+                                            <button class="slds-button slds-button_destructive" type="button" data-id={row.approvalWorkItemId} data-decision="Rejected" onclick={openReviewModal}>
+                                                Reject
+                                            </button>
+                                        </div>
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <template if:true={hasError}>
+            <div class="slds-text-color_error slds-p-vertical_small">{errorMessage}</div>
+        </template>
+        <template if:true={showEmptyState}>
+            <div class="empty-state slds-align_absolute-center">
+                No approval submissions found for this quote.
+            </div>
+        </template>
+    </section>
+
+    <template if:true={isReviewModalOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close" type="button" onclick={closeReviewModal}>
+                        <lightning-icon icon-name="utility:close" size="small" alternative-text="Close"></lightning-icon>
+                    </button>
+                    <h2 class="slds-text-heading_medium">{reviewModalTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-dual-listbox
+                        name="additionalInfo"
+                        label="Additional Info"
+                        source-label="Available"
+                        selected-label="Selected"
+                        options={reviewAdditionalInfoOptions}
+                        value={reviewAdditionalInfo}
+                        min="1"
+                        required
+                        onchange={handleReviewAdditionalInfoChange}>
+                    </lightning-dual-listbox>
+                    <lightning-textarea
+                        class="review-comments"
+                        label="Comments"
+                        value={reviewComments}
+                        onchange={handleReviewCommentsChange}>
+                    </lightning-textarea>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" type="button" onclick={closeReviewModal}>Cancel</button>
+                    <button class={reviewConfirmButtonClass} type="button" onclick={submitReview} disabled={isReviewing}>
+                        {reviewDecisionLabel}
+                    </button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    </template>
+</template>

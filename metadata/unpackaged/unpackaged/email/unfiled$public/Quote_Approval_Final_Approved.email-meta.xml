@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <available>true</available>
+    <description>Email confirmation sent to the quote owner after quote approval is fully completed.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Quote Approval Final Approved</name>
+    <style>none</style>
+    <subject>Quote {!relatedTo.QuoteNumber} has been approved [{!relatedTo.Name}]</subject>
+    <type>visualforce</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

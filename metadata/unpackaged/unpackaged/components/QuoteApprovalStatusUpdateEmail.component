@@ -1,0 +1,54 @@
+<apex:component controller="QuoteApprovalStatusUpdateEmailController" access="global">
+    <apex:attribute name="recordId"
+        type="Id"
+        description="Quote record Id"
+        assignTo="{!quoteId}" />
+
+    <html>
+        <body style="font-family: Arial, sans-serif; font-size: 14px; color: #1f1f1f;">
+            <p>
+                Quote Number: <a href="{!quoteUrl}">{!quoteNumber}</a> status has been updated to <strong>{!quoteStatus}</strong>.
+            </p>
+
+            <table cellpadding="4" cellspacing="0" style="border-collapse: collapse; margin-top: 12px;">
+                <tr>
+                    <td style="font-weight: bold;">Quote Name:</td>
+                    <td>{!quoteName}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Quote Status:</td>
+                    <td>{!quoteStatus}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Opportunity Name:</td>
+                    <td>{!opportunityName}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Opportunity Number:</td>
+                    <td>{!opportunityNumber}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Opportunity Owner:</td>
+                    <td>{!opportunityOwnerName}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Quote Owner:</td>
+                    <td>{!quoteOwnerName}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Account Owner:</td>
+                    <td>{!accountOwnerName}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Region:</td>
+                    <td>{!region}</td>
+                </tr>
+            </table>
+
+            <p style="margin-top: 18px;">
+                Thanks,<br/>
+                QuData Centres
+            </p>
+        </body>
+    </html>
+</apex:component>

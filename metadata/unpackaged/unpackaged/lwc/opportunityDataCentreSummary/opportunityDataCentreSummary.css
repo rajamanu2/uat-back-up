@@ -1,0 +1,117 @@
+:host {
+  display: block;
+}
+
+.summary-card {
+  background: #fff;
+  border: 1px solid #d8dce6;
+  border-radius: 0.25rem;
+  box-shadow: 0 1px 2px rgba(22, 50, 92, 0.08);
+  overflow: hidden;
+}
+
+.summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0.95rem;
+  border-bottom: 1px solid #d8dce6;
+}
+
+.summary-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.summary-heading h2 {
+  margin: 0;
+  color: #181818;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.summary-icon {
+  --slds-c-icon-color-foreground-default: #0b5cab;
+}
+
+.refresh-button {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c8d1dc;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.refresh-button:hover {
+  background: #f4f6f9;
+  border-color: #8bb7ff;
+}
+
+.summary-table {
+  padding: 0.35rem 0.8rem 0.75rem;
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 1fr) minmax(4.8rem, 0.75fr) minmax(3.5rem, 0.65fr) minmax(5.2rem, 0.9fr);
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.2rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.summary-row:last-child {
+  border-bottom: 0;
+}
+
+.summary-row--head {
+  min-height: 1.8rem;
+  color: #5c6b80;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.summary-row--head .case-sensitive-label {
+  text-transform: none;
+}
+
+.data-centre-name {
+  min-width: 0;
+  color: #16325c;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.cabinet-count,
+.kva-count,
+.kva-price {
+  color: #16325c;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+.state-row {
+  min-height: 4.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: #5c6b80;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.state-row--error {
+  color: #c23934;
+  font-weight: 700;
+}

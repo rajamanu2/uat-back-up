@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Browse Catalog Fresh</masterLabel>
+    <description>Fresh browse catalog bundle used to bypass stale cached catalog UI</description>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="recordId" label="Record ID" description="The current record ID" type="String"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Solution Architect</fullName>
+        <default>false</default>
+        <label>Solution Architect</label>
+    </standardValue>
+    <standardValue>
+        <fullName>VP DC Ops</fullName>
+        <default>false</default>
+        <label>VP DC Ops</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Product Manager</fullName>
+        <default>false</default>
+        <label>Product Manager</label>
+    </standardValue>
+    <standardValue>
+        <fullName>VP Sales</fullName>
+        <default>false</default>
+        <label>VP Sales</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Finance</fullName>
+        <default>false</default>
+        <label>Finance</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Legal</fullName>
+        <default>false</default>
+        <label>Legal</label>
+    </standardValue>
+    <standardValue>
+        <fullName>CFO</fullName>
+        <default>false</default>
+        <label>CFO</label>
+    </standardValue>
+    <standardValue>
+        <fullName>CEO</fullName>
+        <default>false</default>
+        <label>CEO</label>
+    </standardValue>
+</StandardValueSet>

@@ -1,0 +1,59 @@
+<template>
+  <article class="summary-card">
+    <header class="summary-header">
+      <div class="summary-heading">
+        <lightning-icon icon-name="utility:location" size="small" class="summary-icon"></lightning-icon>
+        <h2>Data Centres</h2>
+      </div>
+      <button
+        type="button"
+        class="refresh-button"
+        title="Refresh data centres"
+        onclick={handleRefresh}
+      >
+        <lightning-icon icon-name="utility:refresh" size="x-small"></lightning-icon>
+      </button>
+    </header>
+
+    <template if:true={isLoading}>
+      <div class="state-row">
+        <lightning-spinner alternative-text="Loading data centres" size="small"></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:true={errorMessage}>
+      <div class="state-row state-row--error">
+        {errorMessage}
+      </div>
+    </template>
+
+    <template if:true={hasRows}>
+      <div class="summary-table">
+        <div class="summary-row summary-row--head">
+          <span>Location</span>
+          <span># Cabinets</span>
+          <span class="case-sensitive-label">kVA</span>
+          <span class="case-sensitive-label">kVA Price</span>
+        </div>
+        <template for:each={rows} for:item="row">
+          <div key={row.dataCentre} class="summary-row">
+            <span class="data-centre-name">{row.dataCentre}</span>
+            <span class="cabinet-count">{row.cabinetsLabel}</span>
+            <span class="kva-count">{row.kvaLabel}</span>
+            <span class="kva-price">{row.kvaPriceLabel}</span>
+          </div>
+        </template>
+      </div>
+    </template>
+
+    <template if:false={hasRows}>
+      <template if:false={isLoading}>
+        <template if:false={errorMessage}>
+          <div class="state-row">
+            {emptyMessage}
+          </div>
+        </template>
+      </template>
+    </template>
+  </article>
+</template>

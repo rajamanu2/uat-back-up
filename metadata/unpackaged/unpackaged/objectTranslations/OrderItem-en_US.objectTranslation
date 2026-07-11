@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>COP Product</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>COP Products</value>
+    </caseValues>
+    <fields>
+        <label><!-- Billing Frequency --></label>
+        <name>Billing_Frequency__c</name>
+        <picklistValues>
+            <masterLabel>Half-Yearly</masterLabel>
+            <translation><!-- Half-Yearly --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Hourly</masterLabel>
+            <translation><!-- Hourly --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Monthly</masterLabel>
+            <translation><!-- Monthly --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>One-Time</masterLabel>
+            <translation><!-- One-Time --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Quarterly</masterLabel>
+            <translation><!-- Quarterly --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Weekly</masterLabel>
+            <translation><!-- Weekly --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Yearly</masterLabel>
+            <translation><!-- Yearly --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- Bundle Product --></label>
+        <name>Bundle_Product__c</name>
+        <relationshipLabel><!-- Order Products --></relationshipLabel>
+    </fields>
+    <fields>
+        <label><!-- Cost Type --></label>
+        <name>Cost_Type__c</name>
+    </fields>
+    <fields>
+        <label><!-- Custom Hierarchy Level --></label>
+        <name>Custom_Hierarchy_Level__c</name>
+    </fields>
+    <fields>
+        <label><!-- Custom Item Name --></label>
+        <name>Custom_Item_Name__c</name>
+    </fields>
+    <fields>
+        <label><!-- Custom Hierarchy Value --></label>
+        <name>Custom_L2_Category__c</name>
+    </fields>
+    <fields>
+        <label><!-- Custom L3 Category --></label>
+        <name>Custom_L3_Category__c</name>
+    </fields>
+    <fields>
+        <label><!-- Custom L4 Category --></label>
+        <name>Custom_L4_Category__c</name>
+    </fields>
+    <fields>
+        <label><!-- Custom Product Description --></label>
+        <name>Custom_Product_Description__c</name>
+    </fields>
+    <fields>
+        <label><!-- Custom Product Type --></label>
+        <name>Custom_Product_Type__c</name>
+        <picklistValues>
+            <masterLabel>Complex</masterLabel>
+            <translation><!-- Complex --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Simple</masterLabel>
+            <translation><!-- Simple --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- Data Centre --></label>
+        <name>Data_Centre__c</name>
+        <picklistValues>
+            <masterLabel>CAL3</masterLabel>
+            <translation><!-- CAL3 --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>CGY1</masterLabel>
+            <translation><!-- CGY1 --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>CGY2</masterLabel>
+            <translation><!-- CGY2 --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>CGY3</masterLabel>
+            <translation><!-- CGY3 --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>EDM1</masterLabel>
+            <translation><!-- EDM1 --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>EDM2</masterLabel>
+            <translation><!-- EDM2 --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>LON1</masterLabel>
+            <translation><!-- LON1 --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>OTT2</masterLabel>
+            <translation><!-- OTT2 --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>OTT3</masterLabel>
+            <translation><!-- OTT3 --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>TOR3</masterLabel>
+            <translation><!-- TOR3 --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- Discount --></label>
+        <name>Discount__c</name>
+    </fields>
+    <fields>
+        <label><!-- Existing MRR --></label>
+        <name>Existing_MRR__c</name>
+    </fields>
+    <fields>
+        <label><!-- Existing Quantity --></label>
+        <name>Existing_Quantity__c</name>
+    </fields>
+    <fields>
+        <label><!-- Existing TCV --></label>
+        <name>Existing_TCV__c</name>
+    </fields>
+    <fields>
+        <label><!-- Existing Unit Price --></label>
+        <name>Existing_Unit_Price__c</name>
+    </fields>
+    <fields>
+        <label><!-- Custom Line Item --></label>
+        <name>Is_Custom_Line_Item__c</name>
+    </fields>
+    <fields>
+        <label><!-- MRR --></label>
+        <name>MRR__c</name>
+    </fields>
+    <fields>
+        <label><!-- Margin --></label>
+        <name>Margin__c</name>
+    </fields>
+    <fields>
+        <label><!-- Markup Percent --></label>
+        <name>Markup_Percent__c</name>
+    </fields>
+    <fields>
+        <label><!-- Monthly Total --></label>
+        <name>Monthly_Total__c</name>
+    </fields>
+    <fields>
+        <label><!-- Net MRR --></label>
+        <name>Net_MRR__c</name>
+    </fields>
+    <fields>
+        <label><!-- Net TCV --></label>
+        <name>Net_TCV__c</name>
+    </fields>
+    <fields>
+        <label><!-- Revenue Type --></label>
+        <name>Revenue_Type__c</name>
+        <picklistValues>
+            <masterLabel>MACD</masterLabel>
+            <translation><!-- MACD --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>New</masterLabel>
+            <translation><!-- New --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>One Time</masterLabel>
+            <translation><!-- One Time --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Renewal</masterLabel>
+            <translation><!-- Renewal --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Upsell</masterLabel>
+            <translation><!-- Upsell --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- Rogers Order Product ID --></label>
+        <name>Rogers_Order_Product_ID__c</name>
+    </fields>
+    <fields>
+        <label><!-- Sub Total --></label>
+        <name>Sub_Total__c</name>
+    </fields>
+    <fields>
+        <label><!-- Supporting Document Provided --></label>
+        <name>Supporting_Document_Provided__c</name>
+    </fields>
+    <fields>
+        <label><!-- TCV --></label>
+        <name>TCV__c</name>
+    </fields>
+    <fields>
+        <label><!-- Term --></label>
+        <name>Term__c</name>
+    </fields>
+    <fields>
+        <label><!-- Third Party Cost --></label>
+        <name>Third_Party_Cost__c</name>
+    </fields>
+    <layouts>
+        <layout>Order Product Layout</layout>
+        <sections>
+            <label><!-- Custom Product Details --></label>
+            <section>Custom Product Details</section>
+        </sections>
+    </layouts>
+    <startsWith>Vowel</startsWith>
+</CustomObjectTranslation>

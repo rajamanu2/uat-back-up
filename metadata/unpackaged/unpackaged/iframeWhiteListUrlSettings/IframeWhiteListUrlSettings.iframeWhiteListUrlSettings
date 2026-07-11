@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<IframeWhiteListUrlSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <iframeWhiteListUrls>
+        <context>VisualforcePages</context>
+        <url>https://qudatacentres--uat.lightning.force.com</url>
+    </iframeWhiteListUrls>
+    <iframeWhiteListUrls>
+        <context>VisualforcePages</context>
+        <url>qudatacentres--uat--dfsle.sandbox.vf.force.com</url>
+    </iframeWhiteListUrls>
+    <iframeWhiteListUrls>
+        <context>VisualforcePages</context>
+        <url>dfsle.sandbox.vf.force.com</url>
+    </iframeWhiteListUrls>
+    <iframeWhiteListUrls>
+        <context>VisualforcePages</context>
+        <url>qudatacentres--uat.sandbox.lightning.force.com</url>
+    </iframeWhiteListUrls>
+</IframeWhiteListUrlSettings>

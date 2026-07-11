@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Qu Approval Rule</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Qu Approval Rules</value>
+    </caseValues>
+    <fields>
+        <label><!-- Active --></label>
+        <name>Active__c</name>
+    </fields>
+    <fields>
+        <label><!-- Approver Source --></label>
+        <name>Approver_Source__c</name>
+        <picklistValues>
+            <masterLabel>Opportunity Team Role</masterLabel>
+            <translation><!-- Opportunity Team Role --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Quote Owner Manager</masterLabel>
+            <translation><!-- Quote Owner Manager --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>User Role</masterLabel>
+            <translation><!-- User Role --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- Max Value --></label>
+        <name>Max_Value__c</name>
+    </fields>
+    <fields>
+        <label><!-- Min Value --></label>
+        <name>Min_Value__c</name>
+    </fields>
+    <fields>
+        <label><!-- Persona Sequence --></label>
+        <name>Persona_Sequence__c</name>
+    </fields>
+    <fields>
+        <label><!-- Persona --></label>
+        <name>Persona__c</name>
+    </fields>
+    <fields>
+        <label><!-- Role Name --></label>
+        <name>Role_Name__c</name>
+    </fields>
+    <fields>
+        <label><!-- Rule Type --></label>
+        <name>Rule_Type__c</name>
+    </fields>
+    <fields>
+        <label><!-- Scenario Label --></label>
+        <name>Scenario_Label__c</name>
+    </fields>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

@@ -1,0 +1,143 @@
+<template>
+  <div class="browse-catalog-shell">
+    <div class="catalog-surface">
+      <div class="catalog-header">
+        <div class="catalog-toolbar">
+          <label class="search-box">
+            <lightning-icon icon-name="utility:search" size="x-small"></lightning-icon>
+            <input
+              type="search"
+              placeholder="Search for products"
+              value={searchTerm}
+              oninput={handleSearchChange}
+            />
+          </label>
+        </div>
+      </div>
+
+      <template if:true={isLoading}>
+        <div class="loading-container">
+          <lightning-spinner alternative-text="Loading products..."></lightning-spinner>
+        </div>
+      </template>
+
+      <template if:false={isLoading}>
+        <div class="product-list">
+          <template if:true={hasFilteredProducts}>
+            <template for:each={paginatedProducts} for:item="product">
+              <article
+                key={product.id}
+                class={product.cardClass}
+                data-product-id={product.id}
+                onclick={handleProductCardClick}
+              >
+                <div class={product.rowClass}>
+                  <div class="product-main">
+                    <template if:true={product.showSelection}>
+                      <label class="product-selector" aria-label={product.name}>
+                        <input
+                          type="checkbox"
+                          checked={product.isSelected}
+                          data-product-id={product.id}
+                          onchange={handleSelectionChange}
+                        />
+                      </label>
+                    </template>
+
+                    <div class="product-copy">
+                      <h3>{product.name}</h3>
+                      <p class="product-type">{product.typeLabel}</p>
+                      <template if:true={product.helperText}>
+                        <p class="product-helper">{product.helperText}</p>
+                      </template>
+                    </div>
+                  </div>
+
+                  <div class="product-actions">
+                    <template if:true={product.showQuantity}>
+                      <div class="quantity-control">
+                        <button
+                          type="button"
+                          class="qty-button"
+                          data-product-id={product.id}
+                          onclick={handleDecreaseQuantity}
+                          aria-label={product.decreaseQuantityLabel}
+                        >
+                          -
+                        </button>
+                        <span class="quantity-value">{product.quantity}</span>
+                        <button
+                          type="button"
+                          class="qty-button"
+                          data-product-id={product.id}
+                          onclick={handleIncreaseQuantity}
+                          aria-label={product.increaseQuantityLabel}
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      <span class="unit-label">{product.unitLabel}</span>
+                    </template>
+
+                    <template if:true={product.showSettings}>
+                      <button
+                        type="button"
+                        class={product.settingsButtonClass}
+                        title={product.settingsTitle}
+                        data-product-id={product.id}
+                        onclick={handleSettingsClick}
+                      >
+                        <lightning-icon icon-name="utility:settings" size="x-small"></lightning-icon>
+                        <span class="settings-button-label">Configure</span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </article>
+            </template>
+          </template>
+
+          <template if:false={hasFilteredProducts}>
+            <div class="empty-state">
+              <lightning-icon icon-name="utility:search" size="small"></lightning-icon>
+              <h3>No matching products</h3>
+              <p>Try a different search term.</p>
+            </div>
+          </template>
+        </div>
+
+        <template if:true={hasFilteredProducts}>
+          <div class="catalog-pagination">
+            <span class="page-summary">{pageSummary}</span>
+            <div class="pagination-actions">
+              <button
+                type="button"
+                class="page-button"
+                onclick={handlePreviousPage}
+                disabled={previousDisabled}
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                class="page-button primary"
+                onclick={handleNextPage}
+                disabled={nextDisabled}
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </template>
+
+        <template if:true={errorMessage}>
+          <div class="error-message">
+            <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+            <span>{errorMessage}</span>
+          </div>
+        </template>
+      </template>
+    </div>
+  </div>
+</template>

@@ -1,0 +1,18 @@
+<messaging:emailTemplate subject="Approval Required: Quote {!relatedTo.Quote_Number_Text__c} [{!relatedTo.Name}]"
+    recipientType="User"
+    relatedToType="Quote">
+    <messaging:htmlEmailBody >
+        <c:QuoteApprovalAssignedEmail recordId="{!relatedTo.Id}" recipientName="{!recipient.Name}" />
+    </messaging:htmlEmailBody>
+    <messaging:plainTextEmailBody >
+Hello {!recipient.Name}
+
+Quote# {!relatedTo.QuoteNumber} has been submitted to you for your approval.
+Please open the approval record in Salesforce to Approve/Reject.
+
+The details of that Quote/Proposal can be accessed from the approval record link above.
+
+Thanks,
+QuData Centres
+    </messaging:plainTextEmailBody>
+</messaging:emailTemplate>

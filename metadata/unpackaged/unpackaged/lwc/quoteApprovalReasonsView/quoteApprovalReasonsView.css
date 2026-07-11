@@ -1,0 +1,89 @@
+.approval-reasons {
+    background: #fff;
+}
+
+.section-header {
+    align-items: center;
+    background: #f3f3f3;
+    border-radius: 4px;
+    color: #181818;
+    display: flex;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0 0.75rem;
+}
+
+.section-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.title-icon {
+    --slds-c-icon-color-foreground-default: #ea001e;
+}
+
+.reason-list {
+    padding: 0.5rem 0.75rem 0;
+}
+
+.persona-group {
+    display: grid;
+    grid-template-columns: minmax(14rem, 20rem) 1fr;
+    column-gap: 1.5rem;
+    border-bottom: 1px solid #dddbda;
+    padding: 0.75rem 0;
+}
+
+.persona-heading {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.sequence {
+    align-items: center;
+    background: #eef4ff;
+    border: 1px solid #aacbff;
+    border-radius: 999px;
+    color: #014486;
+    display: inline-flex;
+    font-weight: 600;
+    height: 1.5rem;
+    justify-content: center;
+    min-width: 2rem;
+    padding: 0 0.5rem;
+}
+
+.persona {
+    color: #181818;
+    font-weight: 600;
+}
+
+.persona-reasons {
+    min-width: 0;
+}
+
+.reason-row {
+    border-bottom: 1px solid #f3f2f2;
+    color: #181818;
+    line-height: 1.4;
+    padding: 0.25rem 0;
+}
+
+.reason-row:last-child {
+    border-bottom: 0;
+}
+
+.empty-state {
+    color: #706e6b;
+    padding: 0.75rem;
+}
+
+@media (max-width: 48rem) {
+    .persona-group {
+        grid-template-columns: 1fr;
+        row-gap: 0.5rem;
+    }
+}

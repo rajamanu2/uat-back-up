@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Opportunity_Number</name>
+        <label>Assign Opportunity Number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Opportunity_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Opportunity_Number_Formula</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>V3, V4 - AK - Added logic for Opportunity number stamp</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>oppName</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Account.Name} + &apos; &apos;+&apos;-&apos;+&apos; &apos;+{!$Record.Name}</expression>
+    </formulas>
+    <formulas>
+        <description>([YEAR][MONTH]-NUMSTRING)</description>
+        <name>Opportunity_Number_Formula</name>
+        <dataType>String</dataType>
+        <expression>RIGHT(TEXT(YEAR(TODAY())), 2) &amp; 
+LPAD(TEXT(MONTH(TODAY())), 2, &quot;0&quot;) &amp; 
+&quot;-&quot; &amp; 
+IF(
+    ISBLANK({!Get_the_latest_created_oppty_record.Opportunity_Number__c}),
+    &quot;00000001&quot;, 
+    LPAD(
+        TEXT(
+            VALUE(
+                RIGHT(
+                    {!Get_the_latest_created_oppty_record.Opportunity_Number__c},
+                    LEN({!Get_the_latest_created_oppty_record.Opportunity_Number__c}) - FIND(&quot;-&quot;, {!Get_the_latest_created_oppty_record.Opportunity_Number__c})
+                )
+            ) + 1
+        ), 
+        8, 
+        &quot;0&quot;
+    )
+)</expression>
+    </formulas>
+    <interviewLabel>Update Opportunity Name {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Opportunity Name</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_the_latest_created_oppty_record</name>
+        <label>Get the latest created oppty record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Opportunity_Number</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Opportunity_Number__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Opportunity_Name</name>
+        <label>Update Opportunity Name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_the_latest_created_oppty_record</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>oppName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Opportunity_Name</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

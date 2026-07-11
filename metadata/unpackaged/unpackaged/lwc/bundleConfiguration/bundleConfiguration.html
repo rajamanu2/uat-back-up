@@ -1,0 +1,354 @@
+<template>
+  <div class="bundle-config-container">
+    <div class="config-header">
+      <div>
+        <p class="config-kicker">Bundle Configuration</p>
+        <h2 class="config-title">{bundleProductName}</h2>
+      </div>
+    </div>
+
+    <template if:true={isLoading}>
+      <div class="spinner-container">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:true={error}>
+      <div class="error-container">
+        <lightning-icon icon-name="utility:error" variant="error"></lightning-icon>
+        <p class="error-text">{error}</p>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:false={error}>
+        <div class="config-content">
+          <template if:true={isSelectionStep}>
+            <template if:true={hasBundleGroups}>
+              <div class="group-tabs">
+                <template for:each={groupTabs} for:item="group">
+                  <button
+                    key={group.id}
+                    type="button"
+                    class={group.tabClass}
+                    data-group-id={group.id}
+                    onclick={handleGroupTabClick}
+                  >
+                    <span class="group-tab-label">
+                      <span>{group.groupName}</span>
+                      <template if:true={group.isRequiredTab}>
+                        <span class="required-star" title="Required">*</span>
+                      </template>
+                    </span>
+                    <small>{group.itemCountLabel}</small>
+                  </button>
+                </template>
+              </div>
+            </template>
+
+            <template if:true={activeGroup}>
+              <section
+                class="group-section"
+                data-group-section={activeGroup.id}
+              >
+                <div class="group-toolbar">
+                  <template if:true={activeGroup.hasDataCenterSelector}>
+                    <div class="group-data-center-box">
+                      <button
+                        type="button"
+                        class="data-center-trigger"
+                        data-group-id={activeGroup.id}
+                        onclick={handleToggleDataCenterMenu}
+                      >
+                        <span class="data-center-caption">Data Center</span>
+                        <span class={activeGroup.dataCenterValueClass}>
+                          {activeGroup.selectedDataCenterLabel}
+                        </span>
+                        <lightning-icon
+                          icon-name="utility:chevrondown"
+                          size="xx-small"
+                          class="data-center-chevron"
+                        ></lightning-icon>
+                      </button>
+
+                      <template if:true={activeGroup.isDataCenterMenuOpen}>
+                        <div class="data-center-menu">
+                          <template for:each={activeGroup.dataCenterMenuOptions} for:item="option">
+                            <button
+                              key={option.value}
+                              type="button"
+                              class="data-center-option"
+                              data-group-id={activeGroup.id}
+                              data-value={option.value}
+                              onclick={handleGroupDataCenterSelect}
+                            >
+                              {option.label}
+                            </button>
+                          </template>
+                        </div>
+                      </template>
+                    </div>
+                  </template>
+
+                  <label class="group-search-box">
+                    <lightning-icon icon-name="utility:search" size="xx-small"></lightning-icon>
+                    <input
+                      type="search"
+                      placeholder="Search in this group"
+                      value={groupSearchTerm}
+                      oninput={handleGroupSearchChange}
+                    />
+                  </label>
+                </div>
+
+                <template if:true={activeGroup.hasVisibleItems}>
+                  <div class="items-container">
+                    <template for:each={activeGroup.visibleItems} for:item="item">
+                      <div key={item.id} class={item.itemRowClass}>
+                        <label class="item-check" aria-label={item.childProductName}>
+                          <input
+                            type="checkbox"
+                            checked={item.isSelected}
+                            data-group-id={activeGroup.id}
+                            data-item-id={item.id}
+                            onchange={handleItemSelection}
+                            class="item-checkbox"
+                          />
+                        </label>
+
+                        <div class="item-details">
+                          <label class="item-label">{item.childProductName}</label>
+                        </div>
+
+                        <div class="item-controls">
+                          <label class="term-control" aria-label={item.childProductName}>
+                            <span class="term-label">Term</span>
+                            <input
+                              type="text"
+                              class="term-input"
+                              inputmode="numeric"
+                              placeholder=""
+                              value={item.contractPeriod}
+                              data-group-id={activeGroup.id}
+                              data-item-id={item.id}
+                              oninput={handleTermChange}
+                              disabled={item.isDisabled}
+                            />
+                          </label>
+
+                          <div class="item-quantity">
+                            <div class="quantity-control">
+                              <span class="quantity-label">Qty</span>
+                              <input
+                                type="text"
+                                class="quantity-input"
+                                inputmode="numeric"
+                                value={item.quantity}
+                                data-group-id={activeGroup.id}
+                                data-item-id={item.id}
+                                oninput={handleQuantityChange}
+                                disabled={item.isDisabled}
+                              />
+                            </div>
+
+                            <span class="unit-label">{item.unitLabel}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </template>
+                  </div>
+
+                  <template if:true={showPagination}>
+                    <div class="pagination-bar">
+                      <p class="pagination-summary">{pageSummary}</p>
+                      <div class="pagination-actions">
+                        <button
+                          type="button"
+                          class="page-button"
+                          onclick={handlePreviousPage}
+                          disabled={previousDisabled}
+                        >
+                          Previous
+                        </button>
+                        <button
+                          type="button"
+                          class="page-button"
+                          onclick={handleNextPage}
+                          disabled={nextDisabled}
+                        >
+                          Next
+                        </button>
+                      </div>
+                    </div>
+                  </template>
+                </template>
+
+                <template if:false={activeGroup.hasVisibleItems}>
+                  <div class="group-empty-state">
+                    {activeGroup.emptyStateMessage}
+                  </div>
+                </template>
+              </section>
+            </template>
+          </template>
+
+          <template if:true={isReviewStep}>
+            <section class="review-surface">
+              <div class="review-layout">
+                <div class="review-main">
+                  <div class="review-header">
+                    <div>
+                      <p class="review-kicker">Review Bundle</p>
+                      <h3 class="review-title">{bundleProductName}</h3>
+                    </div>
+                    <p class="review-count">{selectedBundleItems.length} item(s) selected</p>
+                  </div>
+
+                  <template if:true={hasReviewGroups}>
+                    <div class="review-groups">
+                      <template for:each={selectedReviewGroups} for:item="group">
+                        <article key={group.id} class="review-group-card">
+                          <button
+                            type="button"
+                            class="review-group-toggle"
+                            data-group-id={group.id}
+                            onclick={handleToggleReviewGroup}
+                          >
+                            <div>
+                              <h4>{group.groupName}</h4>
+                              <p>{group.selectedCountLabel}</p>
+                            </div>
+                            <span class="review-group-icon">{group.toggleLabel}</span>
+                          </button>
+
+                          <template if:false={group.isCollapsed}>
+                            <div class="review-items">
+                          <template for:each={group.selectedItems} for:item="item">
+                            <div key={item.id} class="review-item-row">
+                              <div class="review-item-copy">
+                                <h5>{item.childProductName}</h5>
+                              </div>
+                              <div class="review-item-actions">
+                                <div class="review-item-qty">{item.reviewQuantityLabel}</div>
+                                <button
+                                  type="button"
+                                  class="review-remove-btn"
+                                  title={item.removeLabel}
+                                  aria-label={item.removeLabel}
+                                  data-group-id={group.id}
+                                  data-item-id={item.id}
+                                  onclick={handleRemoveReviewItem}
+                                >
+                                  X
+                                </button>
+                              </div>
+                            </div>
+                          </template>
+                        </div>
+                      </template>
+                        </article>
+                      </template>
+                    </div>
+                  </template>
+
+                  <template if:false={hasReviewGroups}>
+                    <div class="bundle-empty-state">
+                      No bundle products are selected yet.
+                    </div>
+                  </template>
+                </div>
+
+                <aside class="review-summary">
+                  <div class="summary-card">
+                    <h3 class="summary-title">Summary</h3>
+                    <div class="summary-top">
+                      <h4>{bundleProductName}</h4>
+                      <div class="summary-metrics">
+                        <div class="summary-metric">
+                          <span class="summary-label">Groups</span>
+                          <strong>{selectedReviewGroups.length}</strong>
+                        </div>
+                        <div class="summary-metric">
+                          <span class="summary-label">Items</span>
+                          <strong>{selectedBundleItems.length}</strong>
+                        </div>
+                        <div class="summary-metric">
+                          <span class="summary-label">Quantity</span>
+                          <strong>{totalSelectedQuantity}</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="summary-groups">
+                      <template for:each={reviewSummaryGroups} for:item="group">
+                        <section key={group.id} class="summary-group-card">
+                          <div class="summary-group-header">
+                            <h5>{group.groupName}</h5>
+                            <span>{group.selectedCountLabel}</span>
+                          </div>
+                          <div class="summary-group-body">
+                            <template for:each={group.selectedItems} for:item="item">
+                              <div key={item.id} class="summary-item-row">
+                                <span class="summary-item-name">{item.childProductName}</span>
+                                <span class="summary-item-qty">{item.reviewQuantityLabel}</span>
+                              </div>
+                            </template>
+                          </div>
+                        </section>
+                      </template>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </section>
+          </template>
+
+          <template if:false={hasBundleGroups}>
+            <template if:true={isSelectionStep}>
+              <div class="bundle-empty-state">
+                No product groups are configured for this bundle yet.
+              </div>
+            </template>
+          </template>
+        </div>
+
+        <template if:true={isSelectionStep}>
+          <div class="config-actions">
+            <template if:true={showCabinetsFooterValidationText}>
+              <p class="config-helper-text">
+                {cabinetsFooterValidationText}
+              </p>
+            </template>
+            <button
+              class="btn btn-primary"
+              onclick={handleReviewSelection}
+              disabled={reviewButtonDisabled}
+              title="Review selected bundle items"
+            >
+              {reviewButtonLabel}
+            </button>
+            <button class="btn btn-secondary" onclick={handleClose}>
+              Previous
+            </button>
+          </div>
+        </template>
+
+        <template if:true={isReviewStep}>
+          <div class="config-actions">
+            <button
+              class="btn btn-primary"
+              onclick={handleAddToCart}
+              disabled={addButtonDisabled}
+              title="Save configured bundle to quote"
+            >
+              {addButtonLabel}
+            </button>
+            <button class="btn btn-secondary" onclick={handleBackToSelection}>
+              Previous
+            </button>
+          </div>
+        </template>
+      </template>
+    </template>
+  </div>
+</template>

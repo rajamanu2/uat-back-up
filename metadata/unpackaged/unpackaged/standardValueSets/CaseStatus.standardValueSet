@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>New</fullName>
+        <default>true</default>
+        <label>New</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Awaiting Customer Documents</fullName>
+        <default>false</default>
+        <label>Awaiting Customer Documents</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Billing Review</fullName>
+        <default>false</default>
+        <label>Billing Review</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Legal Review</fullName>
+        <default>false</default>
+        <label>Legal Review</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Awaiting Customer Signature</fullName>
+        <default>false</default>
+        <label>Awaiting Customer Signature</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Admin3 Update Pending</fullName>
+        <default>false</default>
+        <label>Admin3 Update Pending</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Completed</fullName>
+        <default>false</default>
+        <label>Completed</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Rejected or Cancelled</fullName>
+        <default>false</default>
+        <label>Rejected or Cancelled</label>
+        <closed>false</closed>
+    </standardValue>
+</StandardValueSet>

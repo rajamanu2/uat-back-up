@@ -1,0 +1,32 @@
+<template>
+    <section class="approval-reasons">
+        <div class="section-header">
+            <lightning-icon icon-name="standard:approval" size="small" class="title-icon"></lightning-icon>
+            <h2>Approval Reasons</h2>
+        </div>
+
+        <template if:true={hasGroups}>
+            <div class="reason-list">
+                <template for:each={groups} for:item="group">
+                    <section key={group.key} class="persona-group">
+                        <div class="persona-heading">
+                            <span class="sequence">{group.sequence}</span>
+                            <span class="persona">{group.persona}</span>
+                        </div>
+                        <div class="persona-reasons">
+                            <template for:each={group.reasons} for:item="reason">
+                                <div key={reason.key} class="reason-row">
+                                    {reason.text}
+                                </div>
+                            </template>
+                        </div>
+                    </section>
+                </template>
+            </div>
+        </template>
+
+        <template if:true={showEmptyState}>
+            <div class="empty-state">No approval reasons available.</div>
+        </template>
+    </section>
+</template>

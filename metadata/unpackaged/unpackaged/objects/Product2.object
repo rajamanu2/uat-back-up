@@ -1,0 +1,791 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Add</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Add</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Add</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>PreviewProductAction</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>PreviewProductAction</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>PreviewProductAction</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Product_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Product_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <enableFeeds>false</enableFeeds>
+    <externalSharingModel>ReadWrite</externalSharingModel>
+    <fields>
+        <fullName>Data_Centers__c</fullName>
+        <label>Data Centers</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>MultiselectPicklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Ott2</fullName>
+                    <default>false</default>
+                    <label>Ott2</label>
+                </value>
+                <value>
+                    <fullName>Ott3</fullName>
+                    <default>false</default>
+                    <label>Ott3</label>
+                </value>
+                <value>
+                    <fullName>Lon1</fullName>
+                    <default>false</default>
+                    <label>Lon1</label>
+                </value>
+                <value>
+                    <fullName>Tor3</fullName>
+                    <default>false</default>
+                    <label>Tor3</label>
+                </value>
+                <value>
+                    <fullName>Cal1</fullName>
+                    <default>false</default>
+                    <label>Cal1</label>
+                </value>
+                <value>
+                    <fullName>Cal2</fullName>
+                    <default>false</default>
+                    <label>Cal2</label>
+                </value>
+                <value>
+                    <fullName>Cal3</fullName>
+                    <default>false</default>
+                    <label>Cal3</label>
+                </value>
+                <value>
+                    <fullName>Edm1</fullName>
+                    <default>false</default>
+                    <label>Edm1</label>
+                </value>
+                <value>
+                    <fullName>Edm2</fullName>
+                    <default>false</default>
+                    <label>Edm2</label>
+                </value>
+                <value>
+                    <fullName>Ott1</fullName>
+                    <default>false</default>
+                    <label>Ott1</label>
+                </value>
+                <value>
+                    <fullName>MTL2</fullName>
+                    <default>false</default>
+                    <label>MTL2</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Description</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>DisplayUrl</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>ExternalDataSourceId</fullName>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ExternalId</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Family</fullName>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>IsActive</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Is_Coupon_Product__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Identifies products that must reduce quote totals by forcing related quote line sales prices negative.</description>
+        <label>Coupon Product</label>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Marketable__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Marketable</label>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Name</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Parent_Product__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Parent Product</label>
+        <referenceTo>Product2</referenceTo>
+        <relationshipLabel>Products</relationshipLabel>
+        <relationshipName>Products</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ProductCode</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Product_Type__c</fullName>
+        <defaultValue>&quot;Standalone&quot;</defaultValue>
+        <description>Indicates whether this is a Bundle or Standalone product</description>
+        <label>Product Type</label>
+        <required>true</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Standalone</fullName>
+                    <default>true</default>
+                    <label>Standalone</label>
+                </value>
+                <value>
+                    <fullName>Bundle</fullName>
+                    <default>false</default>
+                    <label>Bundle</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>QuantityUnitOfMeasure</fullName>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>Rogers_Product_ID__c</fullName>
+        <externalId>true</externalId>
+        <label>Rogers Product ID</label>
+        <length>25</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>StockKeepingUnit</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>UPC_L1__c</fullName>
+        <label>UPC L1</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Colocation and Cloud Infrastructure</fullName>
+                    <default>false</default>
+                    <label>Colocation and Cloud Infrastructure</label>
+                </value>
+                <value>
+                    <fullName>Data Centre Managed &amp; Professional Services</fullName>
+                    <default>false</default>
+                    <label>Data Centre Managed &amp; Professional Services</label>
+                </value>
+                <value>
+                    <fullName>Hosting</fullName>
+                    <default>false</default>
+                    <label>Hosting</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>UPC_L2__c</fullName>
+        <label>UPC L2</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <controllingField>UPC_L1__c</controllingField>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Backup &amp; Disaster Recovery (Admin3)</fullName>
+                    <default>false</default>
+                    <label>Backup &amp; Disaster Recovery</label>
+                </value>
+                <value>
+                    <fullName>Colocation</fullName>
+                    <default>false</default>
+                    <label>Colocation</label>
+                </value>
+                <value>
+                    <fullName>Managed Firewall</fullName>
+                    <default>false</default>
+                    <label>Managed Firewall</label>
+                </value>
+                <value>
+                    <fullName>Managed Server Administration</fullName>
+                    <default>false</default>
+                    <label>Managed Server Administration</label>
+                </value>
+                <value>
+                    <fullName>Professional Services</fullName>
+                    <default>false</default>
+                    <label>Professional Services</label>
+                </value>
+                <value>
+                    <fullName>Public Cloud</fullName>
+                    <default>false</default>
+                    <label>Public Cloud</label>
+                </value>
+                <value>
+                    <fullName>Virtual Private Cloud VPC</fullName>
+                    <default>false</default>
+                    <label>Virtual Private Cloud VPC</label>
+                </value>
+                <value>
+                    <fullName>Data Protection</fullName>
+                    <default>false</default>
+                    <label>Data Protection</label>
+                </value>
+                <value>
+                    <fullName>Private Cloud</fullName>
+                    <default>false</default>
+                    <label>Private Cloud</label>
+                </value>
+                <value>
+                    <fullName>Software &amp; Hardware VAR</fullName>
+                    <default>false</default>
+                    <label>Software &amp; Hardware VAR</label>
+                </value>
+                <value>
+                    <fullName>Dedicated Servers</fullName>
+                    <default>false</default>
+                    <label>Dedicated Servers</label>
+                </value>
+                <value>
+                    <fullName>Web Presence</fullName>
+                    <default>false</default>
+                    <label>Web Presence</label>
+                </value>
+            </valueSetDefinition>
+            <valueSettings>
+                <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+                <valueName>Colocation</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+                <valueName>Public Cloud</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+                <valueName>Virtual Private Cloud VPC</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+                <valueName>Data Protection</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+                <valueName>Private Cloud</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+                <valueName>Backup &amp; Disaster Recovery (Admin3)</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+                <valueName>Managed Firewall</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+                <valueName>Managed Server Administration</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+                <valueName>Professional Services</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+                <valueName>Software &amp; Hardware VAR</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Hosting</controllingFieldValue>
+                <valueName>Dedicated Servers</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Hosting</controllingFieldValue>
+                <valueName>Web Presence</valueName>
+            </valueSettings>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>UPC_L3__c</fullName>
+        <label>UPC L3</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <controllingField>UPC_L2__c</controllingField>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Cloud Assessments</fullName>
+                    <default>false</default>
+                    <label>Cloud Assessments</label>
+                </value>
+                <value>
+                    <fullName>Colocation (Utility Model)</fullName>
+                    <default>false</default>
+                    <label>Colocation (Utility Model)</label>
+                </value>
+                <value>
+                    <fullName>Colocation- Utility Model</fullName>
+                    <default>false</default>
+                    <label>Colocation- Utility Model</label>
+                </value>
+                <value>
+                    <fullName>Dedicated Backup</fullName>
+                    <default>false</default>
+                    <label>Dedicated Backup</label>
+                </value>
+                <value>
+                    <fullName>Managed Backup</fullName>
+                    <default>false</default>
+                    <label>Managed Backup</label>
+                </value>
+                <value>
+                    <fullName>Managed Services and Professional Services</fullName>
+                    <default>false</default>
+                    <label>Managed Services and Professional Services</label>
+                </value>
+                <value>
+                    <fullName>Monitoring, Reporting, &amp; Patch Mgmt</fullName>
+                    <default>false</default>
+                    <label>Monitoring, Reporting, &amp; Patch Mgmt</label>
+                </value>
+                <value>
+                    <fullName>OfficeLink</fullName>
+                    <default>false</default>
+                    <label>OfficeLink</label>
+                </value>
+                <value>
+                    <fullName>Partner Services</fullName>
+                    <default>false</default>
+                    <label>Partner Services</label>
+                </value>
+                <value>
+                    <fullName>Public Cloud Server CS2</fullName>
+                    <default>false</default>
+                    <label>Public Cloud Server CS2</label>
+                </value>
+                <value>
+                    <fullName>VPC</fullName>
+                    <default>false</default>
+                    <label>VPC</label>
+                </value>
+                <value>
+                    <fullName>VPC CAL 3</fullName>
+                    <default>false</default>
+                    <label>VPC CAL 3</label>
+                </value>
+                <value>
+                    <fullName>VPC HFX</fullName>
+                    <default>false</default>
+                    <label>VPC HFX</label>
+                </value>
+                <value>
+                    <fullName>VPC Ott 1</fullName>
+                    <default>false</default>
+                    <label>VPC Ott 1</label>
+                </value>
+                <value>
+                    <fullName>VPC Ott3</fullName>
+                    <default>false</default>
+                    <label>VPC Ott3</label>
+                </value>
+                <value>
+                    <fullName>VPC TOR 3</fullName>
+                    <default>false</default>
+                    <label>VPC TOR 3</label>
+                </value>
+                <value>
+                    <fullName>Cloud Connect</fullName>
+                    <default>false</default>
+                    <label>Cloud Connect</label>
+                </value>
+                <value>
+                    <fullName>DRAAS</fullName>
+                    <default>false</default>
+                    <label>DRAAS</label>
+                </value>
+                <value>
+                    <fullName>Object Store</fullName>
+                    <default>false</default>
+                    <label>Object Store</label>
+                </value>
+                <value>
+                    <fullName>Provate Cloud Server</fullName>
+                    <default>false</default>
+                    <label>Provate Cloud Server</label>
+                </value>
+                <value>
+                    <fullName>Public Cloud Server IAI</fullName>
+                    <default>false</default>
+                    <label>Public Cloud Server IAI</label>
+                </value>
+                <value>
+                    <fullName>Cloud Firewall</fullName>
+                    <default>false</default>
+                    <label>Cloud Firewall</label>
+                </value>
+                <value>
+                    <fullName>Fully Managed</fullName>
+                    <default>false</default>
+                    <label>Fully Managed</label>
+                </value>
+                <value>
+                    <fullName>Monitoring &amp; Reporting</fullName>
+                    <default>false</default>
+                    <label>Monitoring &amp; Reporting</label>
+                </value>
+                <value>
+                    <fullName>Cloud Threat Risk Assessments</fullName>
+                    <default>false</default>
+                    <label>Cloud Threat Risk Assessments</label>
+                </value>
+                <value>
+                    <fullName>Disaster Recovery Assessments</fullName>
+                    <default>false</default>
+                    <label>Disaster Recovery Assessments</label>
+                </value>
+                <value>
+                    <fullName>Software</fullName>
+                    <default>false</default>
+                    <label>Software</label>
+                </value>
+                <value>
+                    <fullName>Hardware</fullName>
+                    <default>false</default>
+                    <label>Hardware</label>
+                </value>
+            </valueSetDefinition>
+            <valueSettings>
+                <controllingFieldValue>Backup &amp; Disaster Recovery (Admin3)</controllingFieldValue>
+                <valueName>Dedicated Backup</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Backup &amp; Disaster Recovery (Admin3)</controllingFieldValue>
+                <valueName>Managed Backup</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Backup &amp; Disaster Recovery (Admin3)</controllingFieldValue>
+                <valueName>Partner Services</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Colocation</controllingFieldValue>
+                <valueName>Colocation (Utility Model)</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Managed Firewall</controllingFieldValue>
+                <valueName>OfficeLink</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Managed Firewall</controllingFieldValue>
+                <valueName>Cloud Firewall</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Managed Server Administration</controllingFieldValue>
+                <valueName>Monitoring, Reporting, &amp; Patch Mgmt</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Managed Server Administration</controllingFieldValue>
+                <valueName>Fully Managed</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Managed Server Administration</controllingFieldValue>
+                <valueName>Monitoring &amp; Reporting</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Professional Services</controllingFieldValue>
+                <valueName>Cloud Assessments</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Professional Services</controllingFieldValue>
+                <valueName>Cloud Threat Risk Assessments</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Professional Services</controllingFieldValue>
+                <valueName>Disaster Recovery Assessments</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Public Cloud</controllingFieldValue>
+                <valueName>Public Cloud Server CS2</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Public Cloud</controllingFieldValue>
+                <valueName>Public Cloud Server IAI</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Virtual Private Cloud VPC</controllingFieldValue>
+                <valueName>VPC</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Virtual Private Cloud VPC</controllingFieldValue>
+                <valueName>VPC CAL 3</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Virtual Private Cloud VPC</controllingFieldValue>
+                <valueName>VPC TOR 3</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Data Protection</controllingFieldValue>
+                <valueName>Cloud Connect</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Data Protection</controllingFieldValue>
+                <valueName>DRAAS</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Data Protection</controllingFieldValue>
+                <valueName>Object Store</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Private Cloud</controllingFieldValue>
+                <valueName>Provate Cloud Server</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Software &amp; Hardware VAR</controllingFieldValue>
+                <valueName>Software</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Software &amp; Hardware VAR</controllingFieldValue>
+                <valueName>Hardware</valueName>
+            </valueSettings>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>UPC_L4__c</fullName>
+        <label>UPC L4</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>MSA - Patches/Hotfixes - MS-SQL (monthly)</fullName>
+                    <default>false</default>
+                    <label>MSA - Patches/Hotfixes - MS-SQL (monthly)</label>
+                </value>
+                <value>
+                    <fullName>Server Co-location 1/2-Full Cabinet (setup fee)</fullName>
+                    <default>false</default>
+                    <label>Server Co-location 1/2-Full Cabinet (setup fee)</label>
+                </value>
+                <value>
+                    <fullName>Server Co-location A&amp;B L5-20 - 120V20A</fullName>
+                    <default>false</default>
+                    <label>Server Co-location A&amp;B L5-20 - 120V20A</label>
+                </value>
+                <value>
+                    <fullName>Server Co-location L5-15 - 120V15A</fullName>
+                    <default>false</default>
+                    <label>Server Co-location L5-15 - 120V15A</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <listViews>
+        <fullName>AllProducts</fullName>
+        <columns>PRODUCT2.NAME</columns>
+        <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+        <columns>PRODUCT2.DESCRIPTION</columns>
+        <columns>PRODUCT2.FAMILY</columns>
+        <columns>UPC_L1__c</columns>
+        <columns>UPC_L2__c</columns>
+        <columns>UPC_L3__c</columns>
+        <columns>UPC_L4__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>PRODUCT2.ACTIVE</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <filters>
+            <field>Marketable__c</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <label>All Products</label>
+    </listViews>
+    <searchLayouts>
+        <customTabListAdditionalFields>PRODUCT2.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields>PRODUCT2.CUSTOMER_PRODUCT_ID</customTabListAdditionalFields>
+        <customTabListAdditionalFields>PRODUCT2.DESCRIPTION</customTabListAdditionalFields>
+        <lookupDialogsAdditionalFields>PRODUCT2.NAME</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>PRODUCT2.CUSTOMER_PRODUCT_ID</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>PRODUCT2.DESCRIPTION</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>PRODUCT2.FAMILY</lookupDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>PRODUCT2.NAME</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>PRODUCT2.CUSTOMER_PRODUCT_ID</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>PRODUCT2.DESCRIPTION</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>PRODUCT2.FAMILY</lookupPhoneDialogsAdditionalFields>
+        <searchResultsAdditionalFields>PRODUCT2.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>PRODUCT2.CUSTOMER_PRODUCT_ID</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>PRODUCT2.DESCRIPTION</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>PRODUCT2.FAMILY</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

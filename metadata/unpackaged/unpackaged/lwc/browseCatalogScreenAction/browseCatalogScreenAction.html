@@ -1,0 +1,53 @@
+<template>
+  <template if:true={isOpen}>
+    <section class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="browse-products-title">
+      <div class="modal-backdrop" onclick={handleClose}></div>
+      <section class={modalContainerClass} aria-labelledby="browse-products-title">
+        <div class="modal-header">
+          <h2 id="browse-products-title" class="modal-title">{modalTitle}</h2>
+          <button class="modal-close-btn" type="button" onclick={handleClose}>
+            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+          </button>
+        </div>
+
+        <div class={modalBodyClass}>
+          <template if:true={showCatalogView}>
+            <c-browse-catalog-fresh
+              record-id={recordId}
+              onshowconfiguration={handleShowConfiguration}
+              onselectionchange={handleSelectionChange}
+              onquotesaved={handleQuoteSaved}
+            ></c-browse-catalog-fresh>
+          </template>
+
+          <template if:false={showCatalogView}>
+            <c-bundle-configuration
+              record-id={recordId}
+              bundle-product-id={activeBundleProductId}
+              bundle-product-name={activeBundleProductName}
+              oncloseconfiguration={handleBundleClose}
+              onbundlesaved={handleBundleSaved}
+            ></c-bundle-configuration>
+          </template>
+        </div>
+
+        <template if:true={showFooter}>
+          <div class="modal-footer">
+            <p class="footer-status">{footerStatus}</p>
+            <div class="footer-actions">
+              <button class="footer-close-btn" type="button" onclick={handleClose}>Cancel</button>
+              <button
+                class="footer-save-btn"
+                type="button"
+                onclick={handleSave}
+                disabled={saveDisabled}
+              >
+                {saveButtonLabel}
+              </button>
+            </div>
+          </div>
+        </template>
+      </section>
+    </section>
+  </template>
+</template>

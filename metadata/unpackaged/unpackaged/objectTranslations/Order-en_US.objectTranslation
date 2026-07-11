@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>COP</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>COPs</value>
+    </caseValues>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Commerce COP</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>Commerce COPs</value>
+        </caseValues>
+        <name>commerce_order</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Access</value>
+        </caseValues>
+        <name>order_access</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Access Level</value>
+        </caseValues>
+        <name>order_access_level</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Change COP</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>Change COPs</value>
+        </caseValues>
+        <name>order_change_order</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Comment</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>COP Comments</value>
+        </caseValues>
+        <name>order_comment</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Revenue Lifecycle Management COP</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>Revenue Lifecycle Management COPs</value>
+        </caseValues>
+        <name>order_cpq</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Currency</value>
+        </caseValues>
+        <name>order_currency</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Detail</value>
+        </caseValues>
+        <name>order_detail</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Division</value>
+        </caseValues>
+        <name>order_division</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Start Date</value>
+        </caseValues>
+        <name>order_effective_date</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP End Date</value>
+        </caseValues>
+        <name>order_end_date</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Form</value>
+        </caseValues>
+        <name>order_form</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP History</value>
+        </caseValues>
+        <name>order_history</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP History Report</value>
+        </caseValues>
+        <name>order_history_report</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP ID</value>
+        </caseValues>
+        <name>order_id</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Information</value>
+        </caseValues>
+        <name>order_information</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Reduction COP</value>
+        </caseValues>
+        <name>order_is_reduction_order</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Is Renew COP</value>
+        </caseValues>
+        <name>order_is_renew_order</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Name</value>
+        </caseValues>
+        <name>order_name</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Number</value>
+        </caseValues>
+        <name>order_number</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COPed Date</value>
+        </caseValues>
+        <name>order_ordereddate</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Original COP</value>
+        </caseValues>
+        <name>order_original_order</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Owner</value>
+        </caseValues>
+        <name>order_owner</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Owner Alias</value>
+        </caseValues>
+        <name>order_owner_alias</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Owner Email</value>
+        </caseValues>
+        <name>order_owner_email</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Owner Report</value>
+        </caseValues>
+        <name>order_owner_report</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Record Type</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>COP Record Types</value>
+        </caseValues>
+        <name>order_record_type</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Reduction COP</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>Reduction COPs</value>
+        </caseValues>
+        <name>order_reduction_order</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Reference Number</value>
+        </caseValues>
+        <name>order_reference_number</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Related COP</value>
+        </caseValues>
+        <name>order_relatedorder</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Renewal COP</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>Renewal COPs</value>
+        </caseValues>
+        <name>order_renewal_order</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Subscription Management COP</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>Subscription Management COPs</value>
+        </caseValues>
+        <name>order_revenue_cloud</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Supplemental COP</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>Supplemental COPs</value>
+        </caseValues>
+        <name>order_supplemental_order</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Term (months)</value>
+        </caseValues>
+        <name>order_term</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Amount</value>
+        </caseValues>
+        <name>order_total_amount</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Transfer COP</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>Transfer COPs</value>
+        </caseValues>
+        <name>order_transfer_order</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP Type</value>
+        </caseValues>
+        <name>order_type</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>COP View</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>COP Views</value>
+        </caseValues>
+        <name>order_view_title</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <label><!-- Admin3 Order No --></label>
+        <name>Admin3_Order_No__c</name>
+    </fields>
+    <fields>
+        <label><!-- COP Number --></label>
+        <name>COP_Number_Text__c</name>
+    </fields>
+    <fields>
+        <label><!-- Net MRR --></label>
+        <name>Net_MRR__c</name>
+    </fields>
+    <fields>
+        <label><!-- Net TCV --></label>
+        <name>Net_TCV__c</name>
+    </fields>
+    <fields>
+        <label><!-- Non Standard Design --></label>
+        <name>Non_Standard_Design__c</name>
+    </fields>
+    <fields>
+        <label><!-- OTC --></label>
+        <name>OTC__c</name>
+    </fields>
+    <fields>
+        <label><!-- Order Comments --></label>
+        <name>Order_Comments__c</name>
+    </fields>
+    <fields>
+        <label><!-- Quote Ref --></label>
+        <name>Quote_Ref__c</name>
+    </fields>
+    <fields>
+        <label><!-- Order Reference Number --></label>
+        <name>Rogers_Order_ID__c</name>
+    </fields>
+    <fields>
+        <label><!-- Service Technical Notes --></label>
+        <name>Service_Technical_Notes__c</name>
+    </fields>
+    <fields>
+        <label><!-- TCV --></label>
+        <name>TCV__c</name>
+    </fields>
+    <fields>
+        <label><!-- Total MRR --></label>
+        <name>Total_MRR__c</name>
+    </fields>
+    <recordTypes>
+        <description><!-- Standard data centre orders for Qu/Admin3 integration. --></description>
+        <label><!-- Data Centre --></label>
+        <name>Data_Centre</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- IoT solution orders for Qu/Admin3 integration. --></description>
+        <label><!-- IoT Solutions --></label>
+        <name>IoT_Solutions</name>
+    </recordTypes>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- You do not have the right permissions to make any updates to the order. --></errorMessage>
+        <name>Prevent_Manual_Status_Changes</name>
+    </validationRules>
+</CustomObjectTranslation>

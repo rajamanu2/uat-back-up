@@ -1,0 +1,1426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>AddInfluence</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>AddInfluence</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>AddInfluence</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>AutoQuoteFlowLauncher</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>AutoQuoteFlowLauncher</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>AutoQuoteFlowLauncher</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Opportunity_Record_Page1</content>
+        <formFactor>Small</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Opportunity_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <businessProcesses>
+        <fullName>QData Standard Sales Process</fullName>
+        <description>Standard lifecycle for New, Renewal, and Upsell opportunities.</description>
+        <isActive>true</isActive>
+        <values>
+            <fullName>Closed Lost</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed Won</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contracting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identify</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Needs Analysis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Negotiation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proposal</fullName>
+            <default>false</default>
+        </values>
+    </businessProcesses>
+    <compactLayoutAssignment>New_Awesome_Companct_Layout</compactLayoutAssignment>
+    <compactLayouts>
+        <fullName>New_Awesome_Companct_Layout</fullName>
+        <fields>Name</fields>
+        <fields>AccountId</fields>
+        <fields>CloseDate</fields>
+        <fields>OwnerId</fields>
+        <fields>Estimated_Net_New_MRR__c</fields>
+        <fields>Estimated_Net_TCV__c</fields>
+        <fields>Estimated_OTC__c</fields>
+        <label>New Awesome Compact Layout</label>
+    </compactLayouts>
+    <enableEnhancedLookup>true</enableEnhancedLookup>
+    <enableFeeds>true</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <externalSharingModel>Private</externalSharingModel>
+    <fields>
+        <fullName>AccountId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Amount</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>true</trackTrending>
+    </fields>
+    <fields>
+        <fullName>Budget_Confirmed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Budget Confirmed</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>CampaignId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>CloseDate</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>true</trackTrending>
+    </fields>
+    <fields>
+        <fullName>Competitor_Info__c</fullName>
+        <externalId>false</externalId>
+        <label>Competitor Info</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Contact_Role_Assigned__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Contact Role Assigned</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>ContractId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Contract_Term__c</fullName>
+        <defaultValue>12</defaultValue>
+        <externalId>false</externalId>
+        <label>Contract Term</label>
+        <precision>4</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Description</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Discovery_Completed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Discovery Completed</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Estimated_Net_New_MRR__c</fullName>
+        <label>Estimated Net New MRR</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Estimated_Net_TCV__c</fullName>
+        <label>Estimated Net TCV</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Estimated_OTC__c</fullName>
+        <label>Estimated OTC</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Estimated_TCV__c</fullName>
+        <label>Estimated TCV</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Estimated__c</fullName>
+        <label>DND</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>ExpectedRevenue</fullName>
+    </fields>
+    <fields>
+        <fullName>Expected_MRR__c</fullName>
+        <label>Expected MRR</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>HasQuote__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>HasQuote</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>IqScore</fullName>
+    </fields>
+    <fields>
+        <fullName>IsPrivate</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>LeadSource</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>Loss_Notes_Description__c</fullName>
+        <label>Loss Notes/Description</label>
+        <length>131072</length>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Loss_Reason__c</fullName>
+        <label>Loss Reason</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Lost to Competitor</fullName>
+                    <default>false</default>
+                    <label>Lost to Competitor</label>
+                </value>
+                <value>
+                    <fullName>No Budget / Lost Funding</fullName>
+                    <default>false</default>
+                    <label>No Budget / Lost Funding</label>
+                </value>
+                <value>
+                    <fullName>No Decision / Non-Responsive</fullName>
+                    <default>false</default>
+                    <label>No Decision / Non-Responsive</label>
+                </value>
+                <value>
+                    <fullName>Price</fullName>
+                    <default>false</default>
+                    <label>Price</label>
+                </value>
+                <value>
+                    <fullName>Other</fullName>
+                    <default>false</default>
+                    <label>Other</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Margin_Percentage__c</fullName>
+        <label>Margin Percentage</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Name</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Net_New_MRR__c</fullName>
+        <label>Net New MRR</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>NextStep</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>true</trackTrending>
+    </fields>
+    <fields>
+        <fullName>Opportunity_Number__c</fullName>
+        <externalId>false</externalId>
+        <label>Opportunity Number</label>
+        <length>50</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>OwnerId</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Pricebook2Id</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Primary_Close_Lost_Reason__c</fullName>
+        <label>Primary Close Lost Reason</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Pricing / Commercial</fullName>
+                    <default>false</default>
+                    <label>Pricing / Commercial</label>
+                </value>
+                <value>
+                    <fullName>Competition</fullName>
+                    <default>false</default>
+                    <label>Competition</label>
+                </value>
+                <value>
+                    <fullName>Technical / Capacity</fullName>
+                    <default>false</default>
+                    <label>Technical / Capacity</label>
+                </value>
+                <value>
+                    <fullName>Timing / Decision</fullName>
+                    <default>false</default>
+                    <label>Timing / Decision</label>
+                </value>
+                <value>
+                    <fullName>Relationship</fullName>
+                    <default>false</default>
+                    <label>Relationship</label>
+                </value>
+                <value>
+                    <fullName>Legal / Contract</fullName>
+                    <default>false</default>
+                    <label>Legal / Contract</label>
+                </value>
+                <value>
+                    <fullName>Internal / Process</fullName>
+                    <default>false</default>
+                    <label>Internal / Process</label>
+                </value>
+                <value>
+                    <fullName>Strategic</fullName>
+                    <default>false</default>
+                    <label>Strategic</label>
+                </value>
+                <value>
+                    <fullName>Duplicate Opportunities</fullName>
+                    <default>false</default>
+                    <label>Duplicate Opportunities</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Primary_Contact__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Primary Contact</label>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Opportunities</relationshipLabel>
+        <relationshipName>Opportunities</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Probability</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <trackTrending>true</trackTrending>
+    </fields>
+    <fields>
+        <fullName>ROI_Analysis_Completed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>ROI Analysis Completed</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Region__c</fullName>
+        <label>Region</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Central</fullName>
+                    <default>false</default>
+                    <label>Central</label>
+                </value>
+                <value>
+                    <fullName>Eastern</fullName>
+                    <default>false</default>
+                    <label>Eastern</label>
+                </value>
+                <value>
+                    <fullName>National</fullName>
+                    <default>false</default>
+                    <label>National</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Rogers_Opp_ID__c</fullName>
+        <caseSensitive>false</caseSensitive>
+        <externalId>true</externalId>
+        <label>Rogers Opp ID</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>true</unique>
+    </fields>
+    <fields>
+        <fullName>Secondary_Reason__c</fullName>
+        <label>Secondary Reason</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <controllingField>Primary_Close_Lost_Reason__c</controllingField>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Lost to Lower Price (Competitor)</fullName>
+                    <default>false</default>
+                    <label>Lost to Lower Price (Competitor)</label>
+                </value>
+                <value>
+                    <fullName>Pricing / Budget Constraints</fullName>
+                    <default>false</default>
+                    <label>Pricing / Budget Constraints</label>
+                </value>
+                <value>
+                    <fullName>Unfavorable Commercial Terms</fullName>
+                    <default>false</default>
+                    <label>Unfavorable Commercial Terms</label>
+                </value>
+                <value>
+                    <fullName>ROI / Business Case Not Justified</fullName>
+                    <default>false</default>
+                    <label>ROI / Business Case Not Justified</label>
+                </value>
+                <value>
+                    <fullName>Selected Competitor – Colocation Provider</fullName>
+                    <default>false</default>
+                    <label>Selected Competitor – Colocation Provider</label>
+                </value>
+                <value>
+                    <fullName>Selected Hyperscaler (AWS, Azure, GCP)</fullName>
+                    <default>false</default>
+                    <label>Selected Hyperscaler (AWS, Azure, GCP)</label>
+                </value>
+                <value>
+                    <fullName>Stayed with Incumbent</fullName>
+                    <default>false</default>
+                    <label>Stayed with Incumbent</label>
+                </value>
+                <value>
+                    <fullName>Competitive Feature Gap</fullName>
+                    <default>false</default>
+                    <label>Competitive Feature Gap</label>
+                </value>
+                <value>
+                    <fullName>Insufficient Power / Capacity</fullName>
+                    <default>false</default>
+                    <label>Insufficient Power / Capacity</label>
+                </value>
+                <value>
+                    <fullName>Location Not Suitable</fullName>
+                    <default>false</default>
+                    <label>Location Not Suitable</label>
+                </value>
+                <value>
+                    <fullName>Technical Requirements Not Met</fullName>
+                    <default>false</default>
+                    <label>Technical Requirements Not Met</label>
+                </value>
+                <value>
+                    <fullName>SLA Requirements Not Met</fullName>
+                    <default>false</default>
+                    <label>SLA Requirements Not Met</label>
+                </value>
+                <value>
+                    <fullName>Project Delayed</fullName>
+                    <default>false</default>
+                    <label>Project Delayed</label>
+                </value>
+                <value>
+                    <fullName>No Decision</fullName>
+                    <default>false</default>
+                    <label>No Decision</label>
+                </value>
+                <value>
+                    <fullName>Project Cancelled</fullName>
+                    <default>false</default>
+                    <label>Project Cancelled</label>
+                </value>
+                <value>
+                    <fullName>Decision Deferred</fullName>
+                    <default>false</default>
+                    <label>Decision Deferred</label>
+                </value>
+                <value>
+                    <fullName>Lack of Engagement</fullName>
+                    <default>false</default>
+                    <label>Lack of Engagement</label>
+                </value>
+                <value>
+                    <fullName>Unable to Reach Decision Maker</fullName>
+                    <default>false</default>
+                    <label>Unable to Reach Decision Maker</label>
+                </value>
+                <value>
+                    <fullName>Lost Executive Alignment</fullName>
+                    <default>false</default>
+                    <label>Lost Executive Alignment</label>
+                </value>
+                <value>
+                    <fullName>Contract Terms Not Agreed</fullName>
+                    <default>false</default>
+                    <label>Contract Terms Not Agreed</label>
+                </value>
+                <value>
+                    <fullName>Legal / Compliance Issues</fullName>
+                    <default>false</default>
+                    <label>Legal / Compliance Issues</label>
+                </value>
+                <value>
+                    <fullName>Late Engagement</fullName>
+                    <default>false</default>
+                    <label>Late Engagement</label>
+                </value>
+                <value>
+                    <fullName>Sales Process Breakdown</fullName>
+                    <default>false</default>
+                    <label>Sales Process Breakdown</label>
+                </value>
+                <value>
+                    <fullName>Proposal Delayed / Not Delivered</fullName>
+                    <default>false</default>
+                    <label>Proposal Delayed / Not Delivered</label>
+                </value>
+                <value>
+                    <fullName>Customer Building Own Data Centre</fullName>
+                    <default>false</default>
+                    <label>Customer Building Own Data Centre</label>
+                </value>
+                <value>
+                    <fullName>Workload Moved On-Prem</fullName>
+                    <default>false</default>
+                    <label>Workload Moved On-Prem</label>
+                </value>
+                <value>
+                    <fullName>Other (Add Notes)</fullName>
+                    <default>false</default>
+                    <label>Other (Add Notes)</label>
+                </value>
+                <value>
+                    <fullName>Created on wrong account</fullName>
+                    <default>false</default>
+                    <label>Created on wrong account</label>
+                </value>
+                <value>
+                    <fullName>Customer made duplicate request</fullName>
+                    <default>false</default>
+                    <label>Customer made duplicate request</label>
+                </value>
+            </valueSetDefinition>
+            <valueSettings>
+                <controllingFieldValue>Pricing / Commercial</controllingFieldValue>
+                <valueName>Lost to Lower Price (Competitor)</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Pricing / Commercial</controllingFieldValue>
+                <valueName>Pricing / Budget Constraints</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Pricing / Commercial</controllingFieldValue>
+                <valueName>Unfavorable Commercial Terms</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Pricing / Commercial</controllingFieldValue>
+                <valueName>ROI / Business Case Not Justified</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Competition</controllingFieldValue>
+                <valueName>Selected Competitor – Colocation Provider</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Competition</controllingFieldValue>
+                <valueName>Selected Hyperscaler (AWS, Azure, GCP)</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Competition</controllingFieldValue>
+                <valueName>Stayed with Incumbent</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Competition</controllingFieldValue>
+                <valueName>Competitive Feature Gap</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Technical / Capacity</controllingFieldValue>
+                <valueName>Insufficient Power / Capacity</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Technical / Capacity</controllingFieldValue>
+                <valueName>Location Not Suitable</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Technical / Capacity</controllingFieldValue>
+                <valueName>Technical Requirements Not Met</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Technical / Capacity</controllingFieldValue>
+                <valueName>SLA Requirements Not Met</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Timing / Decision</controllingFieldValue>
+                <valueName>Project Delayed</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Timing / Decision</controllingFieldValue>
+                <valueName>No Decision</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Timing / Decision</controllingFieldValue>
+                <valueName>Project Cancelled</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Timing / Decision</controllingFieldValue>
+                <valueName>Decision Deferred</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Relationship</controllingFieldValue>
+                <valueName>Lack of Engagement</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Relationship</controllingFieldValue>
+                <valueName>Unable to Reach Decision Maker</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Relationship</controllingFieldValue>
+                <valueName>Lost Executive Alignment</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Legal / Contract</controllingFieldValue>
+                <valueName>Contract Terms Not Agreed</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Legal / Contract</controllingFieldValue>
+                <valueName>Legal / Compliance Issues</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Internal / Process</controllingFieldValue>
+                <valueName>Late Engagement</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Internal / Process</controllingFieldValue>
+                <valueName>Sales Process Breakdown</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Internal / Process</controllingFieldValue>
+                <valueName>Proposal Delayed / Not Delivered</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Strategic</controllingFieldValue>
+                <valueName>Customer Building Own Data Centre</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Strategic</controllingFieldValue>
+                <valueName>Workload Moved On-Prem</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Strategic</controllingFieldValue>
+                <valueName>Other (Add Notes)</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Duplicate Opportunities</controllingFieldValue>
+                <valueName>Created on wrong account</valueName>
+            </valueSettings>
+            <valueSettings>
+                <controllingFieldValue>Duplicate Opportunities</controllingFieldValue>
+                <valueName>Customer made duplicate request</valueName>
+            </valueSettings>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>StageName</fullName>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <trackTrending>true</trackTrending>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>SyncedQuoteId</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>TotalOpportunityQuantity</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Total_MRR__c</fullName>
+        <label>Total MRR</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>true</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Type</fullName>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+    </fields>
+    <listViews>
+        <fullName>AllOpportunities</fullName>
+        <columns>OPPORTUNITY.NAME</columns>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>OPPORTUNITY.AMOUNT</columns>
+        <columns>OPPORTUNITY.CLOSE_DATE</columns>
+        <columns>OPPORTUNITY.STAGE_NAME</columns>
+        <columns>OPPORTUNITY.PROBABILITY</columns>
+        <columns>OPPORTUNITY.TYPE</columns>
+        <columns>OPPORTUNITY.LEAD_SOURCE</columns>
+        <columns>CORE.USERS.FULL_NAME</columns>
+        <columns>OPPORTUNITY.LAST_UPDATE</columns>
+        <filterScope>Everything</filterScope>
+        <label>All Opportunities</label>
+    </listViews>
+    <listViews>
+        <fullName>All_Opportunities_Inline_Edit</fullName>
+        <columns>OPPORTUNITY.NAME</columns>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>OPPORTUNITY.FORECAST_CATEGORY</columns>
+        <columns>OPPORTUNITY.CLOSE_DATE</columns>
+        <columns>OPPORTUNITY.STAGE_NAME</columns>
+        <columns>Estimated_TCV__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>OPPORTUNITY.RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Opportunity.Standard_Opportunity</value>
+        </filters>
+        <label>All Opportunities (Inline Edit)</label>
+    </listViews>
+    <listViews>
+        <fullName>ClosingNextMonth</fullName>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>OPPORTUNITY.CLOSED</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>OPPORTUNITY.CLOSE_DATE</field>
+            <operation>equals</operation>
+            <value>NEXT_MONTH</value>
+        </filters>
+        <label>Closing Next Month</label>
+    </listViews>
+    <listViews>
+        <fullName>ClosingThisMonth</fullName>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>OPPORTUNITY.CLOSED</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>OPPORTUNITY.CLOSE_DATE</field>
+            <operation>equals</operation>
+            <value>THIS_MONTH</value>
+        </filters>
+        <label>Closing This Month</label>
+    </listViews>
+    <listViews>
+        <fullName>Default_Opportunity_Pipeline</fullName>
+        <booleanFilter>(1 OR 2)</booleanFilter>
+        <filterScope>Mine</filterScope>
+        <filters>
+            <field>OPPORTUNITY.CLOSED</field>
+            <operation>equals</operation>
+            <value>0</value>
+        </filters>
+        <filters>
+            <field>OPPORTUNITY.CLOSE_DATE</field>
+            <operation>greaterOrEqual</operation>
+            <value>LAST_N_DAYS:30</value>
+        </filters>
+        <label>Opportunity Pipeline</label>
+    </listViews>
+    <listViews>
+        <fullName>MyOpportunities</fullName>
+        <columns>OPPORTUNITY.NAME</columns>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>OPPORTUNITY.CLOSE_DATE</columns>
+        <columns>OPPORTUNITY.AMOUNT</columns>
+        <filterScope>Mine</filterScope>
+        <label>My Opportunities</label>
+    </listViews>
+    <listViews>
+        <fullName>NewThisWeek</fullName>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>OPPORTUNITY.CREATED_DATE</field>
+            <operation>equals</operation>
+            <value>THIS_WEEK</value>
+        </filters>
+        <label>New This Week</label>
+    </listViews>
+    <listViews>
+        <fullName>Won</fullName>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>OPPORTUNITY.WON</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <filters>
+            <field>OPPORTUNITY.CLOSED</field>
+            <operation>equals</operation>
+            <value>1</value>
+        </filters>
+        <label>Won</label>
+    </listViews>
+    <recordTypeTrackFeedHistory>false</recordTypeTrackFeedHistory>
+    <recordTypeTrackHistory>false</recordTypeTrackHistory>
+    <recordTypes>
+        <fullName>Standard_Opportunity</fullName>
+        <active>true</active>
+        <businessProcess>QData Standard Sales Process</businessProcess>
+        <compactLayoutAssignment>New_Awesome_Companct_Layout</compactLayoutAssignment>
+        <label>Standard Opportunity</label>
+        <picklistValues>
+            <picklist>ForecastCategoryName</picklist>
+            <values>
+                <fullName>Closed</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Commit</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Omitted</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Pipeline</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Upside</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>LeadSource</picklist>
+            <values>
+                <fullName>Employee Referral</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Existing Customer %28Upsell%2FCross-Sell%29</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>External Referral</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Google AdWords</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Inbound Queue</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Marketing Campaign</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Online Forms</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Partner</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Purchased List</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Sales Prospecting</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Target Account List</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Trade Show</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Webinar</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Website</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Loss_Reason__c</picklist>
+            <values>
+                <fullName>Lost to Competitor</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>No Budget %2F Lost Funding</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>No Decision %2F Non-Responsive</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Price</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Primary_Close_Lost_Reason__c</picklist>
+            <values>
+                <fullName>Competition</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Duplicate Opportunities</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Internal %2F Process</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Legal %2F Contract</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Pricing %2F Commercial</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Relationship</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Strategic</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Technical %2F Capacity</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Timing %2F Decision</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Region__c</picklist>
+            <values>
+                <fullName>Central</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Eastern</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>National</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Secondary_Reason__c</picklist>
+            <values>
+                <fullName>Competitive Feature Gap</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Contract Terms Not Agreed</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Created on wrong account</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Customer Building Own Data Centre</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Customer made duplicate request</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Decision Deferred</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Insufficient Power %2F Capacity</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Lack of Engagement</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Late Engagement</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Legal %2F Compliance Issues</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Location Not Suitable</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Lost Executive Alignment</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Lost to Lower Price %28Competitor%29</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>No Decision</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other %28Add Notes%29</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Pricing %2F Budget Constraints</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Project Cancelled</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Project Delayed</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Proposal Delayed %2F Not Delivered</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>ROI %2F Business Case Not Justified</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>SLA Requirements Not Met</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Sales Process Breakdown</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Selected Competitor %E2%80%93 Colocation Provider</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Selected Hyperscaler %28AWS%2C Azure%2C GCP%29</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Stayed with Incumbent</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Technical Requirements Not Met</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Unable to Reach Decision Maker</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Unfavorable Commercial Terms</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Workload Moved On-Prem</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Type</picklist>
+            <values>
+                <fullName>Existing Customer -  Flat Renewal</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Existing Customer - Additional Service</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Existing Customer - Downgrade</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Existing Customer - Move</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Existing Customer - Renewal Downgrade</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Existing Customer - Renewal Upsell</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Existing Customer - Upgrade</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>New Logo %28New Business%29</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+    <searchLayouts>
+        <customTabListAdditionalFields>OPPORTUNITY.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields>ACCOUNT.NAME</customTabListAdditionalFields>
+        <customTabListAdditionalFields>OPPORTUNITY.CLOSE_DATE</customTabListAdditionalFields>
+        <excludedStandardButtons>PrintableListView</excludedStandardButtons>
+        <lookupDialogsAdditionalFields>OPPORTUNITY.NAME</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>ACCOUNT.NAME</lookupDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>OPPORTUNITY.NAME</lookupPhoneDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>ACCOUNT.NAME</lookupPhoneDialogsAdditionalFields>
+        <searchResultsAdditionalFields>OPPORTUNITY.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>ACCOUNT.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>OPPORTUNITY.STAGE_NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>OPPORTUNITY.CLOSE_DATE</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>CORE.USERS.ALIAS</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>Read</sharingModel>
+    <validationRules>
+        <fullName>Lock_Opportunity_Stage_When_Closed</fullName>
+        <active>true</active>
+        <description>Prevents non-admin users from changing the Stage once an Opportunity is Closed Won or Closed Lost.</description>
+        <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(PRIORVALUE(StageName), &quot;Closed Won&quot;),
+        ISPICKVAL(PRIORVALUE(StageName), &quot;Closed Lost&quot;)
+    ),
+    ISCHANGED(StageName),
+    $Profile.Name &lt;&gt; &quot;System Administrator&quot;
+)</errorConditionFormula>
+        <errorMessage>This opportunity is closed. The stage cannot be modified except by a System Administrator.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>New_Opportunity_Stage_Validation</fullName>
+        <active>true</active>
+        <description>New_Opportunity_Stage_Validation</description>
+        <errorConditionFormula>AND(
+   ISNEW(),
+   NOT(
+      OR(
+         ISPICKVAL(StageName, &quot;Identify&quot;),
+         ISPICKVAL(StageName, &quot;Needs Analysis&quot;)
+      )
+   )
+)</errorConditionFormula>
+        <errorMessage>New Opportunities can only be created with Stage &apos;Identify&apos; or &apos;Needs Analysis&apos;.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Primary_Close_Lost_Reason_on_Close</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(StageName, &quot;Closed Lost&quot;),
+        ISCHANGED(StageName)
+    ),
+    ISPICKVAL(StageName, &quot;Closed Lost&quot;),
+    ISBLANK(TEXT(Primary_Close_Lost_Reason__c))
+)</errorConditionFormula>
+        <errorDisplayField>Primary_Close_Lost_Reason__c</errorDisplayField>
+        <errorMessage>Please select a Primary Close Lost Reason before saving this Opportunity as Closed Lost.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Validation_Rule_For_Opportunity_Satge</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISCHANGED(StageName),
+    NOT(HasQuote__c),
+    NOT(
+        OR(
+            ISPICKVAL(StageName, &quot;Identify&quot;),
+            ISPICKVAL(StageName, &quot;Needs Analysis&quot;)
+        )
+    )
+)</errorConditionFormula>
+        <errorMessage>QUOTE REQUIRED! A Quote must exist on this Opportunity before advancing the Stage beyond Identify or Needs Analysis. Please add a Quote and try again.</errorMessage>
+    </validationRules>
+</CustomObject>

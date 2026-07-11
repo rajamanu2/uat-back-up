@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fields>
+        <caseValues>
+            <plural>false</plural>
+            <value>Account Legal Name</value>
+        </caseValues>
+        <caseValues>
+            <plural>true</plural>
+            <value>Account Legal Names</value>
+        </caseValues>
+        <name>account_name</name>
+        <startsWith>Vowel</startsWith>
+    </fields>
+    <fields>
+        <label><!-- Active Contracts --></label>
+        <name>Active_Contracts__c</name>
+    </fields>
+    <fields>
+        <label><!-- Billing Account Id --></label>
+        <name>Billing_Account_Id__c</name>
+    </fields>
+    <fields>
+        <label><!-- Cloned QU Account Id --></label>
+        <name>Cloned_QU_Account_Id__c</name>
+    </fields>
+    <fields>
+        <label><!-- Contract Type --></label>
+        <name>Contract_Type__c</name>
+        <picklistValues>
+            <masterLabel>MECA</masterLabel>
+            <translation><!-- MECA --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Qu Data Standard</masterLabel>
+            <translation><!-- Qu Data Standard --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- DUNS/ DNB --></label>
+        <name>DUNS_DNB__c</name>
+    </fields>
+    <fields>
+        <label><!-- Has Contact? --></label>
+        <name>Has_Contact__c</name>
+    </fields>
+    <fields>
+        <label><!-- Lead Source --></label>
+        <name>Lead_Source__c</name>
+        <picklistValues>
+            <masterLabel>DC Lead Referral Program</masterLabel>
+            <translation><!-- DC Lead Referral Program --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Existing Customer (Upsell/Cross-Sell)</masterLabel>
+            <translation><!-- Existing Customer (Upsell/Cross-Sell) --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Inbound Queue</masterLabel>
+            <translation><!-- Inbound Queue --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Marketing Campaign</masterLabel>
+            <translation><!-- Marketing Campaign --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Online Form</masterLabel>
+            <translation><!-- Online Form --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Personal Network</masterLabel>
+            <translation><!-- Personal Network --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Referral</masterLabel>
+            <translation><!-- Referral --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Sales Prospecting</masterLabel>
+            <translation><!-- Sales Prospecting --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Target Account List</masterLabel>
+            <translation><!-- Target Account List --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Website</masterLabel>
+            <translation><!-- Website --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- Operating Name --></label>
+        <name>Legal_Name__c</name>
+    </fields>
+    <fields>
+        <label><!-- MAL ID --></label>
+        <name>MAL_Id__c</name>
+    </fields>
+    <fields>
+        <label><!-- Total MRR --></label>
+        <name>MRR__c</name>
+    </fields>
+    <fields>
+        <label><!-- Open Opportunities --></label>
+        <name>Open_Opportunities__c</name>
+    </fields>
+    <fields>
+        <label><!-- Primary Contact --></label>
+        <name>Primary_Contact__c</name>
+        <relationshipLabel><!-- Accounts --></relationshipLabel>
+    </fields>
+    <fields>
+        <label><!-- Region --></label>
+        <name>Region__c</name>
+        <picklistValues>
+            <masterLabel>Central</masterLabel>
+            <translation><!-- Central --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Eastern</masterLabel>
+            <translation><!-- Eastern --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>National</masterLabel>
+            <translation><!-- National --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Western</masterLabel>
+            <translation><!-- Western --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- Rogers Account ID --></label>
+        <name>Rogers_Account_ID__c</name>
+    </fields>
+    <fields>
+        <label><!-- Segment --></label>
+        <name>Segment__c</name>
+        <picklistValues>
+            <masterLabel>Carrier</masterLabel>
+            <translation><!-- Carrier --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Commercial</masterLabel>
+            <translation><!-- Commercial --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Corporate</masterLabel>
+            <translation><!-- Corporate --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Enterprise</masterLabel>
+            <translation><!-- Enterprise --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Public Sector</masterLabel>
+            <translation><!-- Public Sector --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>SMB</masterLabel>
+            <translation><!-- SMB --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Small</masterLabel>
+            <translation><!-- Small --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- Sub-Industry --></label>
+        <name>Subindustry__c</name>
+        <picklistValues>
+            <masterLabel>Aboriginal public administration</masterLabel>
+            <translation><!-- Aboriginal public administration --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Accomodation services</masterLabel>
+            <translation><!-- Accomodation services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Administrative and support</masterLabel>
+            <translation><!-- Administrative and support --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Ambulatory health care services</masterLabel>
+            <translation><!-- Ambulatory health care services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Apartment and condominium construction</masterLabel>
+            <translation><!-- Apartment and condominium construction --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Arts, Sports,  Entertainment and Recreation</masterLabel>
+            <translation><!-- Arts, Sports,  Entertainment and Recreation --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Banking</masterLabel>
+            <translation><!-- Banking --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Cable Companies (MSOs)</masterLabel>
+            <translation><!-- Cable Companies (MSOs) --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Commercial building construction</masterLabel>
+            <translation><!-- Commercial building construction --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Construction</masterLabel>
+            <translation><!-- Construction --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Domestic Carriers</masterLabel>
+            <translation><!-- Domestic Carriers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Educational Services</masterLabel>
+            <translation><!-- Educational Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Federal government</masterLabel>
+            <translation><!-- Federal government --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Financial Services</masterLabel>
+            <translation><!-- Financial Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Food Services, restaurants and bars</masterLabel>
+            <translation><!-- Food Services, restaurants and bars --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Global Carriers</masterLabel>
+            <translation><!-- Global Carriers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Home builders</masterLabel>
+            <translation><!-- Home builders --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Hospitals</masterLabel>
+            <translation><!-- Hospitals --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Hyperscalers</masterLabel>
+            <translation><!-- Hyperscalers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Industrial building construction</masterLabel>
+            <translation><!-- Industrial building construction --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Insurance</masterLabel>
+            <translation><!-- Insurance --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>International and other extra-territorial administration</masterLabel>
+            <translation><!-- International and other extra-territorial administration --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Local, municipal and regional administration</masterLabel>
+            <translation><!-- Local, municipal and regional administration --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Managed Service Providers</masterLabel>
+            <translation><!-- Managed Service Providers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Management of Companies and Enterprises</masterLabel>
+            <translation><!-- Management of Companies and Enterprises --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Manufacturing</masterLabel>
+            <translation><!-- Manufacturing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Mining, Quarrying, Oil and Gas Extraction</masterLabel>
+            <translation><!-- Mining, Quarrying, Oil and Gas Extraction --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Motor vehicle manufacturing</masterLabel>
+            <translation><!-- Motor vehicle manufacturing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Nursing and residential care facilities</masterLabel>
+            <translation><!-- Nursing and residential care facilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other Services</masterLabel>
+            <translation><!-- Other Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other Transportation</masterLabel>
+            <translation><!-- Other Transportation --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Pharmaceutical and Medicine Manufacturing</masterLabel>
+            <translation><!-- Pharmaceutical and Medicine Manufacturing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Police Services</masterLabel>
+            <translation><!-- Police Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Private health facilities</masterLabel>
+            <translation><!-- Private health facilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Professional, Scientific and Technical Services</masterLabel>
+            <translation><!-- Professional, Scientific and Technical Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Provincia and territorial public administration</masterLabel>
+            <translation><!-- Provincia and territorial public administration --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Real Estate Investment Trust (REIT)</masterLabel>
+            <translation><!-- Real Estate Investment Trust (REIT) --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Real Estate, Rental and Leasing</masterLabel>
+            <translation><!-- Real Estate, Rental and Leasing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Retail Trade</masterLabel>
+            <translation><!-- Retail Trade --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>TPIA</masterLabel>
+            <translation><!-- TPIA --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Truck Transportation</masterLabel>
+            <translation><!-- Truck Transportation --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Utilities</masterLabel>
+            <translation><!-- Utilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Utility (Telecom Provider)</masterLabel>
+            <translation><!-- Utility (Telecom Provider) --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Waste management and remediation services</masterLabel>
+            <translation><!-- Waste management and remediation services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Wharehousing, Storage &amp; Logistics</masterLabel>
+            <translation><!-- Wharehousing, Storage &amp; Logistics --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Wholesales Trade</masterLabel>
+            <translation><!-- Wholesales Trade --></translation>
+        </picklistValues>
+    </fields>
+    <fields>
+        <label><!-- Total Active Services --></label>
+        <name>Total_Active_Services__c</name>
+    </fields>
+    <fields>
+        <label><!-- Total MRR --></label>
+        <name>Total_MRR__c</name>
+    </fields>
+    <layouts>
+        <layout>Account Layout</layout>
+        <sections>
+            <label><!-- Account Summary --></label>
+            <section>Account Summary</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Child Account --></label>
+        <name>Child_Account</name>
+    </quickActions>
+    <validationRules>
+        <errorMessage><!-- Only System Administrators are allowed to change the Account Owner. --></errorMessage>
+        <name>Allow_Change_Account_Owner_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Billing Address should not be Blank --></errorMessage>
+        <name>Billing_Address</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Shipping Address should not be Blank --></errorMessage>
+        <name>Shipping_Address</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- GoogleMaps --></label>
+        <name>GoogleMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleNews --></label>
+        <name>GoogleNews</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleSearch --></label>
+        <name>GoogleSearch</name>
+    </webLinks>
+</CustomObjectTranslation>

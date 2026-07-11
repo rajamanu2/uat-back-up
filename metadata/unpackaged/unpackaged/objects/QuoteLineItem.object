@@ -1,0 +1,692 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>AddQuoteLine</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>AddQuoteLine</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>AddQuoteLine</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EditAllQuoteLine</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EditAllQuoteLine</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>EditAllQuoteLine</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <enableFeeds>false</enableFeeds>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fieldSets>
+        <fullName>QLI_Line_Editor</fullName>
+        <description>Quote Record Page</description>
+        <displayedFields>
+            <field>Product2.Name</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>PricebookEntry.UnitPrice</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>OpportunityLineItem.UnitPrice</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Product2.QuantityUnitOfMeasure</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>Contract_Period__c</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <displayedFields>
+            <field>OpportunityLineItem.Discount</field>
+            <isFieldManaged>false</isFieldManaged>
+            <isRequired>false</isRequired>
+        </displayedFields>
+        <label>QLI Line Editor</label>
+    </fieldSets>
+    <fields>
+        <fullName>Bundle_Product__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>Stores the selected bundle parent product for quote lines added through bundle configuration.</description>
+        <label>Bundle Product</label>
+        <referenceTo>Product2</referenceTo>
+        <relationshipLabel>Bundle Quote Lines</relationshipLabel>
+        <relationshipName>BundleQuoteLines</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Contract_Period__c</fullName>
+        <externalId>false</externalId>
+        <label>Term (Month)</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Cost_Type__c</fullName>
+        <description>Cost type entered for a custom non-catalog quote line item.</description>
+        <externalId>false</externalId>
+        <label>Cost Type</label>
+        <length>100</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Custom_Hierarchy_Level__c</fullName>
+        <description>Selected hierarchy level for a custom non-catalog quote line item.</description>
+        <externalId>false</externalId>
+        <label>Custom Hierarchy Level</label>
+        <length>10</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Custom_Item_Name__c</fullName>
+        <description>Business-facing name entered for a custom non-catalog quote line item.</description>
+        <externalId>false</externalId>
+        <label>Custom Item Name</label>
+        <length>255</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Custom_L2_Category__c</fullName>
+        <description>Selected hierarchy value for a custom non-catalog quote line item.</description>
+        <externalId>false</externalId>
+        <label>Custom Hierarchy Value</label>
+        <length>255</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Custom_L3_Category__c</fullName>
+        <description>Selected L3 hierarchy value for a custom non-catalog quote line item.</description>
+        <externalId>false</externalId>
+        <label>Custom L3 Category</label>
+        <length>255</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Custom_L4_Category__c</fullName>
+        <description>Selected L4 hierarchy value for a custom non-catalog quote line item.</description>
+        <externalId>false</externalId>
+        <label>Custom L4 Category</label>
+        <length>255</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Custom_List_Price__c</fullName>
+        <description>Stores the per-line list price for custom quote line items that use the shared custom placeholder product.</description>
+        <label>Custom List Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Custom_Product_Description__c</fullName>
+        <description>Full stamped summary captured for a custom non-catalog quote line item.</description>
+        <label>Custom Product Description</label>
+        <length>32768</length>
+        <trackHistory>false</trackHistory>
+        <type>LongTextArea</type>
+        <visibleLines>6</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Custom_Product_Type__c</fullName>
+        <description>Classifies custom quote line items as simple or complex for approval routing.</description>
+        <label>Custom Product Type</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>NA</fullName>
+                    <default>false</default>
+                    <label>NA</label>
+                </value>
+                <value>
+                    <fullName>Simple</fullName>
+                    <default>false</default>
+                    <label>Simple</label>
+                </value>
+                <value>
+                    <fullName>Complex</fullName>
+                    <default>false</default>
+                    <label>Complex</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Data_Center__c</fullName>
+        <label>Data Center</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Ott2</fullName>
+                    <default>false</default>
+                    <label>Ott2</label>
+                </value>
+                <value>
+                    <fullName>Ott3</fullName>
+                    <default>false</default>
+                    <label>Ott3</label>
+                </value>
+                <value>
+                    <fullName>Lon1</fullName>
+                    <default>false</default>
+                    <label>Lon1</label>
+                </value>
+                <value>
+                    <fullName>Tor3</fullName>
+                    <default>false</default>
+                    <label>Tor3</label>
+                </value>
+                <value>
+                    <fullName>Cal1</fullName>
+                    <default>false</default>
+                    <label>Cal1</label>
+                </value>
+                <value>
+                    <fullName>Cal2</fullName>
+                    <default>false</default>
+                    <label>Cal2</label>
+                </value>
+                <value>
+                    <fullName>Cal3</fullName>
+                    <default>false</default>
+                    <label>Cal3</label>
+                </value>
+                <value>
+                    <fullName>Edm1</fullName>
+                    <default>false</default>
+                    <label>Edm1</label>
+                </value>
+                <value>
+                    <fullName>Edm2</fullName>
+                    <default>false</default>
+                    <label>Edm2</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Description</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Discount</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Existing_MRR__c</fullName>
+        <formula>Existing_Quantity__c  *  Existing_Unit_Price__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Existing MRR</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Existing_Quantity__c</fullName>
+        <externalId>false</externalId>
+        <label>Existing Quantity</label>
+        <precision>10</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Existing_TCV__c</fullName>
+        <formula>Existing_MRR__c  * Contract_Period__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Existing TCV</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Existing_Unit_Price__c</fullName>
+        <label>Existing Unit Price</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Historic_Line_Item_Number__c</fullName>
+        <externalId>false</externalId>
+        <label>Historic Line Item Number</label>
+        <length>50</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Is_Custom_Line_Item__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Flags quote line items that were added as custom non-catalog entries.</description>
+        <label>Custom Line Item</label>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>ListPrice</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>MRR__c</fullName>
+        <formula>IF(
+    ISPICKVAL(Revenue_Type__c, &quot;One Time&quot;), 
+    0, 
+    Monthly_Total__c * (1 - Discount)
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>MRR</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Margin__c</fullName>
+        <formula>( Total_Price__c  -  ( PricebookEntry.UnitPrice  *  Quantity  *  Contract_Period__c  )  )  /  Total_Price__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Margin</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Markup_Percent__c</fullName>
+        <description>Markup percentage captured for a custom non-catalog quote line item.</description>
+        <label>Markup Percent</label>
+        <precision>16</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Monthly_Total__c</fullName>
+        <formula>UnitPrice * Quantity</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Monthly Total</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>NRC__c</fullName>
+        <label>NRC</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Net_MRR__c</fullName>
+        <formula>MRR__c -  Existing_MRR__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Net MRR</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Net_TCV__c</fullName>
+        <formula>Total_Price__c  -  Existing_TCV__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Net TCV</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Product2Id</fullName>
+        <trackHistory>false</trackHistory>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ProductCode</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Product_Level__c</fullName>
+        <externalId>false</externalId>
+        <formula>Text(Product2.UPC_L1__c)</formula>
+        <label>UPC L1</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Quantity</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>QuoteId</fullName>
+        <trackHistory>false</trackHistory>
+        <type>MasterDetail</type>
+    </fields>
+    <fields>
+        <fullName>Revenue_Type__c</fullName>
+        <label>Revenue Type</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>New</fullName>
+                    <default>true</default>
+                    <label>New</label>
+                </value>
+                <value>
+                    <fullName>Renewal</fullName>
+                    <default>false</default>
+                    <label>Renewal</label>
+                </value>
+                <value>
+                    <fullName>Upsell</fullName>
+                    <default>false</default>
+                    <label>Upsell</label>
+                </value>
+                <value>
+                    <fullName>MACD</fullName>
+                    <default>false</default>
+                    <label>MACD</label>
+                </value>
+                <value>
+                    <fullName>One Time</fullName>
+                    <default>false</default>
+                    <label>One Time</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Rogers_QLI_ID__c</fullName>
+        <externalId>true</externalId>
+        <label>Rogers QLI ID</label>
+        <length>20</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>ServiceDate</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>SortOrder</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Sub_Total__c</fullName>
+        <description>Product of Contract Period, Sales Price, Quanity</description>
+        <formula>Contract_Period__c * UnitPrice * Quantity</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Sub Total</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Subtotal</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Supporting_Document_Provided__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Tracks whether a vendor quote or SOW was uploaded when the custom item was created.</description>
+        <label>Supporting Document Provided</label>
+        <trackHistory>false</trackHistory>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>TCV__c</fullName>
+        <label>TCV</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>TotalPrice</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Total_Price__c</fullName>
+        <formula>Sub_Total__c  *  ( 1 -  Discount  )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>TCV</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>UPC_L2__c</fullName>
+        <externalId>false</externalId>
+        <formula>Text(Product2.UPC_L2__c)</formula>
+        <label>UPC L2</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>UnitPrice</fullName>
+        <trackHistory>false</trackHistory>
+    </fields>
+    <fields>
+        <fullName>Vendor_Cost__c</fullName>
+        <description>Vendor cost captured for a custom non-catalog quote line item.</description>
+        <label>Vendor Cost</label>
+        <precision>16</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <searchLayouts>
+        <searchResultsAdditionalFields>QUOTE_LI.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE_LI.PRODUCT2</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>OPPORTUNITY.NAME</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE_LI.QUANTITY</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE_LI.UNIT_PRICE</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE_LI.DISCOUNT</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>QUOTE_LI.TOTAL_PRICE</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <validationRules>
+        <fullName>Contract_Period_Minimum_Value</fullName>
+        <active>true</active>
+        <errorConditionFormula>Contract_Period__c &lt; 1</errorConditionFormula>
+        <errorDisplayField>Contract_Period__c</errorDisplayField>
+        <errorMessage>The Contract Period must be 1 or greater.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Contract_Term_OneTime_Restriction</fullName>
+        <active>true</active>
+        <description>When the Revenue Type is &quot;One Time&quot;, the Contract Term must be exactly 1</description>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Revenue_Type__c, &quot;One Time&quot;),
+    Contract_Period__c != 1
+)</errorConditionFormula>
+        <errorDisplayField>Contract_Period__c</errorDisplayField>
+        <errorMessage>When the Revenue Type is &quot;One Time&quot;, the Contract Term must be exactly 1</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Net_Selling_Price_Below_List_Price</fullName>
+        <active>true</active>
+        <description>Prevents a quote line item from being sold below list price after discount is applied.</description>
+        <errorConditionFormula>AND(
+    NOT(PricebookEntry.Product2.Is_Coupon_Product__c),
+    PricebookEntry.UnitPrice &gt; 0,
+    UnitPrice
+        * BLANKVALUE(Contract_Period__c, 1)
+        * BLANKVALUE(Quantity, 1)
+        * (1 - BLANKVALUE(Discount, 0))
+        &lt; PricebookEntry.UnitPrice * BLANKVALUE(Quantity, 1)
+)</errorConditionFormula>
+        <errorDisplayField>Discount</errorDisplayField>
+        <errorMessage>Selling price after discount cannot be less than List Price.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Quantity_Must_Be_At_Least_One</fullName>
+        <active>true</active>
+        <errorConditionFormula>Quantity &lt; 1</errorConditionFormula>
+        <errorDisplayField>Quantity</errorDisplayField>
+        <errorMessage>The quantity must be 1 or greater.</errorMessage>
+    </validationRules>
+</CustomObject>

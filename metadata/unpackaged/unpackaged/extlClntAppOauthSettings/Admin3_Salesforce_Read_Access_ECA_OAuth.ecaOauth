@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtlClntAppOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <commaSeparatedOauthScopes>Api</commaSeparatedOauthScopes>
+    <externalClientApplication>Admin3_Salesforce_Read_Access_ECA</externalClientApplication>
+    <isFirstPartyAppEnabled>false</isFirstPartyAppEnabled>
+    <label>Admin3 Salesforce Read Access ECA OAuth Settings</label>
+    <oauthLink>00DAq00000Eoen0:888Aq000000J4UX</oauthLink>
+</ExtlClntAppOauthSettings>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Product to Product Relation</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Product to Product Relation</value>
+    </caseValues>
+    <fields>
+        <label><!-- Child Product --></label>
+        <name>Child_Product__c</name>
+        <relationshipLabel><!-- Product to Product Relation (Child Product) --></relationshipLabel>
+    </fields>
+    <fields>
+        <label><!-- Parent Product --></label>
+        <name>Parent_Product__c</name>
+        <relationshipLabel><!-- Product to Product Relation --></relationshipLabel>
+    </fields>
+    <fields>
+        <label><!-- Product Group --></label>
+        <name>Product_Group__c</name>
+        <relationshipLabel><!-- Product to Product Relation --></relationshipLabel>
+    </fields>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

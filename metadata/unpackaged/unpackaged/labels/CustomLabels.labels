@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Custom_Line_Item_Product_Code</fullName>
+        <categories>Quote</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Configurable product code used for the internal custom line item placeholder.</shortDescription>
+        <value>CUSTOM_LINE_ITEM</value>
+    </labels>
+    <labels>
+        <fullName>Custom_Line_Item_Product_Name</fullName>
+        <categories>Quote</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Configurable product name used for the internal custom line item placeholder.</shortDescription>
+        <value>Custom Line Item</value>
+    </labels>
+</CustomLabels>

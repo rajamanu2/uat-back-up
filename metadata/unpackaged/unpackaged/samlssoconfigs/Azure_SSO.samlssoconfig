@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SamlSsoConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <identityLocation>SubjectNameId</identityLocation>
+    <identityMapping>FederationId</identityMapping>
+    <issuer>https://sts.windows.net/3eca40e6-342a-44a6-8635-95287d20e0c0/</issuer>
+    <loginUrl>https://login.microsoftonline.com/3eca40e6-342a-44a6-8635-95287d20e0c0/saml2</loginUrl>
+    <logoutUrl>https://login.microsoftonline.com/3eca40e6-342a-44a6-8635-95287d20e0c0/saml2</logoutUrl>
+    <name>Azure SSO</name>
+    <oauthTokenEndpoint>https://qudatacentres--uat.sandbox.my.salesforce.com/services/oauth2/token</oauthTokenEndpoint>
+    <redirectBinding>false</redirectBinding>
+    <requestSignatureMethod>1</requestSignatureMethod>
+    <requestSigningCertId>0P1Aq000000e3Gv</requestSigningCertId>
+    <salesforceLoginUrl>https://qudatacentres--uat.sandbox.my.salesforce.com</salesforceLoginUrl>
+    <samlEntityId>https://qudatacentres--uat.sandbox.my.salesforce.com</samlEntityId>
+    <samlVersion>SAML2_0</samlVersion>
+    <singleLogoutBinding>PostBinding</singleLogoutBinding>
+    <singleLogoutUrl>https://login.microsoftonline.com/3eca40e6-342a-44a6-8635-95287d20e0c0/saml2</singleLogoutUrl>
+    <useConfigRequestMethod>false</useConfigRequestMethod>
+    <useSameDigestAlgoForSigning>true</useSameDigestAlgoForSigning>
+    <userProvisioning>false</userProvisioning>
+    <validationCert>MIIC8DCCAdigAwIBAgIQOj4xukKVM5xEGbKxXw8seDANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yNjA2MjQxMzI0NTFaFw0yOTA2MjQxMzI0NTdaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvfuJGJ0ArpU5f0OWXegP26qlG4cO6AwLE3SJYkE5BokteI0gy0ktZ972suNhV/KlQjFP/Otj++KdDImDQB7ey71xq506QHYAml0teYyCiqy20Ht4F4nTqHlT4UO73e+Ju+hPkZZr8V1iLdfk6t01CWn1xMRSqRBwGuNqxy4tH3ajqB0OA28JRThlFVYygwWkxTLAj+THTB5ah95fITwNVlVg0SYWbxgTvxBw9Jhf8SHB+ZrTkrhsYOEQlH96eMZ1WL6fbeWtcrFYC1IKjQTBip2ilpxfNw+ZRKY4gTfO6vD41sifuJxxbOSf7URy2mT6wtgU9MBp0uRPzZbBBc9ARQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQAxCSNUgN1RbqnKz6AGWjC4fYhQST8RmAUekt5OseLV1E5Tsdm6pfXveuQu2DN7PttVZE35pkCiu1dUyolSJlUqGaVunXSvgPiqZh3oLxX+PIDXHzgdl+EfSWU0DGrbBvJvTgx0q3QpWigCZW4XIDMJSXw03GJDTfEbANhGPkPxHsiuTRLbaTFO5q4g4kVoNyqPyP1MPe+jTodRgZ+gWV08tINzgU6HAXF0VQHwP+aeZ+k8fVc7fgCAUV9l3lBpoF30dL2ooMFKakn479QxMi4AxA5kxr6xkNPkiIkISIFml2d2tl/1VkvP9qx1bnQBGl4C5VWMf5L5qe4/nFi2zX61</validationCert>
+</SamlSsoConfig>

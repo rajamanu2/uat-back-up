@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtlClntAppConfigurablePolicies xmlns="http://soap.sforce.com/2006/04/metadata">
+    <externalClientApplication>Admin3_Salesforce_Read_Access_ECA</externalClientApplication>
+    <isEnabled>true</isEnabled>
+    <isOauthPluginEnabled>true</isOauthPluginEnabled>
+    <label>Admin3 Salesforce Read Access ECA Policy</label>
+    <startPage>None</startPage>
+</ExtlClntAppConfigurablePolicies>

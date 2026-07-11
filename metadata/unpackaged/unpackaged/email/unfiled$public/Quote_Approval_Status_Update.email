@@ -1,0 +1,17 @@
+<messaging:emailTemplate subject="Quote {!relatedTo.Quote_Number_Text__c} status: {!relatedTo.Status} [{!relatedTo.Name}]"
+    recipientType="User"
+    relatedToType="Quote">
+    <messaging:htmlEmailBody >
+        <p>Hello {!recipient.Name}</p>
+        <c:QuoteApprovalStatusUpdateEmail recordId="{!relatedTo.Id}" />
+    </messaging:htmlEmailBody>
+    <messaging:plainTextEmailBody >
+Hello {!recipient.Name}
+
+Quote# {!relatedTo.Quote_Number_Text__c} status has been updated to {!relatedTo.Status}.
+Please open the quote record in Salesforce.
+
+Thanks,
+QuData Centres
+    </messaging:plainTextEmailBody>
+</messaging:emailTemplate>

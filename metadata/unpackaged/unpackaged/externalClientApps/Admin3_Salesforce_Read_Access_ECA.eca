@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>jamieson.mcneil@qudatacentres.com</contactEmail>
+    <description>External Client App for Admin3 server-to-server Salesforce REST API access in the Qu Dev box.</description>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>Admin3 Salesforce Read Access ECA</label>
+    <orgScopedExternalApp>00DAq00000Eoen0:Admin3_Salesforce_Read_Access_ECA</orgScopedExternalApp>
+</ExternalClientApplication>

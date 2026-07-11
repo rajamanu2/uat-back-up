@@ -1,0 +1,6 @@
+Hello {!User.Name}
+
+Quote# {!Quote.QuoteNumber} has been submitted to you for your approval. Please click here to Approve/Reject - {!ApprovalLink}
+
+Thanks,
+QuData Centres

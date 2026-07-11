@@ -1,0 +1,5 @@
+<apex:page standardController="Quote" extensions="QuData_CreateWordQuoteController"
+           action="{!createWord}" showHeader="false" sidebar="false"
+           standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false">
+    <apex:pageMessages />
+</apex:page>

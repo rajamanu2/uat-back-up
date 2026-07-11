@@ -1,0 +1,225 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.modal-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vh, 1.5rem);
+  box-sizing: border-box;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.modal-container {
+  position: relative;
+  inline-size: min(72rem, calc(100vw - 2rem));
+  max-inline-size: calc(100vw - 2rem);
+  block-size: min(52rem, calc(100vh - 2rem));
+  max-block-size: calc(100vh - 2rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #fff;
+  border-radius: 1.1rem;
+  box-shadow: 0 24px 80px rgba(23, 43, 77, 0.28);
+  overflow: hidden;
+}
+
+.modal-container--catalog {
+  inline-size: min(64rem, calc(100vw - 2rem));
+  block-size: min(52rem, calc(100dvh - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.modal-container--bundle {
+  inline-size: min(80rem, calc(100vw - 2rem));
+  block-size: min(52rem, calc(100vh - 2rem));
+  max-block-size: calc(100vh - 2rem);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.2rem;
+  border-bottom: 1px solid #d8dce6;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #16325c;
+}
+
+.modal-close-btn {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid #c8d1dc;
+  border-radius: 999px;
+  background: #fff;
+  color: #576071;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  border-color: #8bb7ff;
+  background: #eef4ff;
+  color: #16325c;
+}
+
+.modal-body-content {
+  min-height: 0;
+  display: block;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%);
+}
+
+.modal-body-content--catalog {
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modal-body-content--catalog::-webkit-scrollbar {
+  display: none;
+}
+
+.modal-body-content--bundle {
+  display: flex;
+  block-size: 100%;
+  max-block-size: 100%;
+  min-height: 0;
+  overflow-y: hidden;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%);
+}
+
+c-browse-catalog,
+c-browse-catalog-fresh,
+c-bundle-configuration {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+}
+
+c-bundle-configuration {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem 1rem;
+  border-top: 1px solid #d8dce6;
+  background: #fff;
+}
+
+.footer-status {
+  margin: 0;
+  color: #5c6b80;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-close-btn {
+  border: 1px solid #c8d1dc;
+  background: #fff;
+  color: #16325c;
+  border-radius: 0.75rem;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footer-close-btn:hover {
+  background: #f4f6f9;
+}
+
+.footer-save-btn {
+  border: 1px solid #0b5cab;
+  background: #0b5cab;
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.footer-save-btn:hover:not(:disabled) {
+  background: #08498c;
+  border-color: #08498c;
+}
+
+.footer-save-btn:disabled {
+  border-color: #d8dde6;
+  background: #eef2f7;
+  color: #98a4b3;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .modal-shell {
+    padding: 0;
+  }
+
+  .modal-container {
+    inline-size: 100vw;
+    max-inline-size: 100vw;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    border-radius: 0;
+  }
+
+  .modal-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .footer-actions {
+    width: 100%;
+  }
+
+  .footer-close-btn,
+  .footer-save-btn {
+    flex: 1 1 auto;
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Broadcast when QuoteLineItems for a Quote have been added or modified outside the related list (e.g., Browse Catalog, Bundle Configuration).</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>Id of the Quote whose line items changed.</description>
+        <fieldName>quoteId</fieldName>
+    </lightningMessageFields>
+    <masterLabel>Quote Line Items Updated</masterLabel>
+</LightningMessageChannel>

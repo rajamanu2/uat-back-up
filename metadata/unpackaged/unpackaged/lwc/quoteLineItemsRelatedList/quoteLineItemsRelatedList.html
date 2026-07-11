@@ -1,0 +1,396 @@
+<template>
+    <section class="quote-lines-editor">
+        <div class="groups-header">
+            <div class="groups-title">
+                <span class="header-icon-dot" aria-hidden="true"></span>
+                <span>Groups ({groupCount}) | Quote Line Items ({lineCount})</span>
+            </div>
+            <div class="groups-actions">
+                <template if:true={hasDirty}>
+                    <div class="dirty-actions dirty-actions--inline">
+                        <span class="dirty-count">{dirtyCountText}</span>
+                        <button class="cpq-button" type="button" onclick={handleCancel}>Cancel</button>
+                        <button class="cpq-button primary" type="button" onclick={handleSave}>Save</button>
+                    </div>
+                </template>
+                <button class="cpq-button" type="button" onclick={handleSelectAllButton}>{selectAllLabel}</button>
+                <button class="cpq-button" type="button" onclick={handleExpandCollapseAll}>{expandAllLabel}</button>
+                <button class="cpq-button delete-button" type="button" disabled={deleteButtonDisabled} onclick={handleDelete}>Delete</button>
+            </div>
+        </div>
+
+        <div class="sub-toolbar">
+            <span>{leafCount} items</span>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="slds-is-relative spinner-container">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <div class="slds-text-color_error slds-text-align_center slds-p-around_medium">
+                <lightning-icon icon-name="utility:error" variant="error" size="small"></lightning-icon>
+                <p class="slds-m-top_x-small">Error loading quote line items.</p>
+            </div>
+        </template>
+
+        <template if:true={isEmpty}>
+            <div class="empty-state">No line items found for this quote.</div>
+        </template>
+
+        <template if:true={hasData}>
+            <div class="cpq-table-wrap">
+                <table class="cpq-table" role="grid">
+                    <thead>
+                        <tr>
+                            <th class="col-control" scope="col"></th>
+                            <th class="col-select" scope="col"></th>
+                            <th class="col-product" scope="col"><span>Product</span></th>
+                            <th class="col-revtype" scope="col"><span>Revenue Type</span></th>
+                            <th class="col-term" scope="col"><span>Term (months)</span></th>
+                            <th class="col-qty" scope="col"><span>Quantity</span></th>
+                            <th class="col-list-price" scope="col"><span>List Price</span></th>
+                            <th class="col-price" scope="col"><span>Sales Price</span></th>
+                            <th class="col-existing-qty" scope="col"><span>Existing Quantity</span></th>
+                            <th class="col-existing-price" scope="col"><span>Existing Unit Price</span></th>
+                            <th class="col-monthly-total" scope="col"><span>Monthly Total</span></th>
+                            <th class="col-discount" scope="col"><span>Discount (%)</span></th>
+                            <th class="col-total" scope="col"><span>Sub Total</span></th>
+                            <th class="col-total" scope="col"><span>TCV</span></th>
+                            <th class="col-margin" scope="col"><span>Margin</span></th>
+                            <th class="col-mrr" scope="col"><span>MRR</span></th>
+                            <th class="col-net-mrr" scope="col"><span>Net MRR</span></th>
+                            <th class="col-net-tcv" scope="col"><span>Net TCV</span></th>
+                            <th class="col-actions" scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={displayedRows} for:item="row">
+                            <template if:true={row.isBundle}>
+                                <tr key={row.key} class="group-row">
+                                    <td class="col-control">
+                                        <button class="toggle-btn" onclick={handleToggle} data-id={row.key} title="Expand/Collapse">
+                                            <lightning-icon icon-name={row.chevronIcon} size="xx-small"></lightning-icon>
+                                        </button>
+                                    </td>
+                                    <td class="col-select">
+                                        <input type="checkbox"
+                                               class="row-checkbox"
+                                               data-key={row.key}
+                                               data-indeterminate={row.indeterminate}
+                                               checked={row.selected}
+                                               onchange={handleBundleSelect} />
+                                    </td>
+                                    <td class="col-product">
+                                        <a href={row.productUrl}
+                                           data-product-id={row.productId}
+                                           data-line-item-id={row.lineItemId}
+                                           onclick={handleProductClick}
+                                           title={row.productName}>{row.productName}</a>
+                                    </td>
+                                    <td class="col-revtype"></td>
+                                    <td class="col-term"></td>
+                                    <td class="col-qty"></td>
+                                    <td class="col-list-price"></td>
+                                    <td class="col-price"></td>
+                                    <td class="col-existing-qty"></td>
+                                    <td class="col-existing-price"></td>
+                                    <td class="col-monthly-total">
+                                        {row.monthlyTotalDisplay}
+                                    </td>
+                                    <td class="col-discount"></td>
+                                    <td class="col-total">
+                                        {row.subTotalDisplay}
+                                    </td>
+                                    <td class="col-total">
+                                        {row.totalPriceDisplay}
+                                    </td>
+                                    <td class="col-margin">
+                                        {row.displayMarginText}
+                                    </td>
+                                    <td class="col-mrr">{row.displayMrrText}</td>
+                                    <td class="col-net-mrr">{row.displayNetMrrText}</td>
+                                    <td class="col-net-tcv">{row.displayNetTcvText}</td>
+                                    <td class="col-actions">
+                                        <div class="row-menu-shell">
+                                            <button class="row-menu-button" type="button" data-key={row.key} onclick={handleActionMenuToggle} title="Group actions">
+                                                <lightning-icon icon-name="utility:settings" size="xx-small"></lightning-icon>
+                                            </button>
+                                            <template if:true={row.actionMenuOpen}>
+                                                <div class="row-action-panel group-action-panel">
+                                                    <button type="button" data-action="browse-catalogs" data-key={row.key} onclick={handleCustomRowAction}>Browse Catalogs</button>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <template if:true={row.isExpanded}>
+                                    <template for:each={row.children} for:item="child">
+                                        <tr key={child.key} class="line-row child-row">
+                                            <td class="col-control"></td>
+                                            <td class="col-select">
+                                                <input type="checkbox"
+                                                       class="row-checkbox"
+                                                       data-key={child.key}
+                                                       checked={child.selected}
+                                                       onchange={handleRowSelect} />
+                                            </td>
+                                            <td class="col-product child-product">
+                                                <a href={child.productUrl}
+                                                   data-product-id={child.productId}
+                                                   data-line-item-id={child.lineItemId}
+                                                   onclick={handleProductClick}
+                                                   title={child.productName}>{child.productName}</a>
+                                            </td>
+                                            <td class="col-revtype editable">
+                                                <template if:true={child.revTypeIsEditing}>
+                                                    <lightning-combobox class="revenue-type-combobox" variant="label-hidden" value={child.displayRevenueType} options={revenueTypeOptions} data-key={child.key} data-field="Revenue_Type__c" onchange={handleCellChange} onblur={handleCellBlur} dropdown-alignment="auto"></lightning-combobox>
+                                                </template>
+                                                <template if:false={child.revTypeIsEditing}>
+                                                    <div class={child.revTypeClass} data-key={child.key} data-field="Revenue_Type__c" onclick={handleCellClick}>{child.displayRevenueTypeText}</div>
+                                                </template>
+                                            </td>
+                                            <td class="col-term editable">
+                                                <template if:true={child.showTermInput}>
+                                                    <lightning-input type="number" variant="label-hidden" step="1" min="1" class={child.termInputClass} value={child.displayContractPeriod} placeholder={child.termPlaceholder} data-key={child.key} data-field="Contract_Period__c" data-editing={child.termIsEditing} onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                                </template>
+                                                <template if:false={child.showTermInput}>
+                                                    <div class={child.termClass} data-key={child.key} data-field="Contract_Period__c" onclick={handleCellClick}>{child.displayContractPeriodText}</div>
+                                                </template>
+                                            </td>
+                                            <td class="col-qty editable">
+                                                <template if:true={child.qtyIsEditing}>
+                                                    <lightning-input type="number" variant="label-hidden" step="1" min="1" class="edit-input" value={child.displayQuantity} data-key={child.key} data-field="Quantity" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                                </template>
+                                                <template if:false={child.qtyIsEditing}>
+                                                    <div class={child.qtyClass} data-key={child.key} data-field="Quantity" onclick={handleCellClick}>{child.displayQuantity}</div>
+                                                </template>
+                                            </td>
+                                            <td class="col-list-price">
+                                                {child.displayListPriceText}
+                                            </td>
+                                            <td class="col-price editable">
+                                                <template if:true={child.priceIsEditing}>
+                                                    <lightning-input type="number" variant="label-hidden" step="0.01" class="edit-input" value={child.displayUnitPrice} data-key={child.key} data-field="UnitPrice" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                                </template>
+                                                <template if:false={child.priceIsEditing}>
+                                                    <div class={child.priceClass} data-key={child.key} data-field="UnitPrice" onclick={handleCellClick}>
+                                                        {child.displayUnitPriceText}
+                                                    </div>
+                                                </template>
+                                            </td>
+                                            <td class="col-existing-qty editable">
+                                                <template if:true={child.existingQtyIsEditing}>
+                                                    <lightning-input type="number" variant="label-hidden" step="1" min="0" class="edit-input" value={child.displayExistingQuantity} data-key={child.key} data-field="Existing_Quantity__c" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                                </template>
+                                                <template if:false={child.existingQtyIsEditing}>
+                                                    <div class={child.existingQtyClass} data-key={child.key} data-field="Existing_Quantity__c" onclick={handleCellClick}>{child.displayExistingQuantityText}</div>
+                                                </template>
+                                            </td>
+                                            <td class="col-existing-price editable">
+                                                <template if:true={child.existingUnitPriceIsEditing}>
+                                                    <lightning-input type="number" variant="label-hidden" step="0.01" min="0" class="edit-input" value={child.displayExistingUnitPrice} data-key={child.key} data-field="Existing_Unit_Price__c" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                                </template>
+                                                <template if:false={child.existingUnitPriceIsEditing}>
+                                                    <div class={child.existingUnitPriceClass} data-key={child.key} data-field="Existing_Unit_Price__c" onclick={handleCellClick}>{child.displayExistingUnitPriceText}</div>
+                                                </template>
+                                            </td>
+                                            <td class="col-monthly-total">
+                                                {child.displayMonthlyTotalText}
+                                            </td>
+                                            <td class="col-discount editable">
+                                                <template if:true={child.discountIsEditing}>
+                                                    <lightning-input type="number" variant="label-hidden" step="0.01" min="0" max="100" class="edit-input" value={child.displayDiscount} data-key={child.key} data-field="Discount" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                                </template>
+                                                <template if:false={child.discountIsEditing}>
+                                                    <div class={child.discountClass} data-key={child.key} data-field="Discount" onclick={handleCellClick}>{child.displayDiscountText}</div>
+                                                </template>
+                                            </td>
+                                            <td class="col-total">
+                                                {child.displaySubTotalText}
+                                            </td>
+                                            <td class="col-total">
+                                                {child.displayTotalPriceText}
+                                            </td>
+                                            <td class="col-margin">
+                                                {child.displayMarginText}
+                                            </td>
+                                            <td class="col-mrr">
+                                                {child.displayMrrText}
+                                            </td>
+                                            <td class="col-net-mrr">
+                                                {child.displayNetMrrText}
+                                            </td>
+                                            <td class="col-net-tcv">
+                                                {child.displayNetTcvText}
+                                            </td>
+                                            <td class="col-actions"></td>
+                                        </tr>
+                                    </template>
+                                </template>
+                            </template>
+
+                            <template if:false={row.isBundle}>
+                                <tr key={row.key} class="line-row">
+                                    <td class="col-control"></td>
+                                    <td class="col-select">
+                                        <input type="checkbox"
+                                               class="row-checkbox"
+                                               data-key={row.key}
+                                               checked={row.selected}
+                                               onchange={handleRowSelect} />
+                                    </td>
+                                    <td class="col-product">
+                                        <a href={row.productUrl}
+                                           data-product-id={row.productId}
+                                           data-line-item-id={row.lineItemId}
+                                           onclick={handleProductClick}
+                                           title={row.productName}>{row.productName}</a>
+                                    </td>
+                                    <td class="col-revtype editable">
+                                        <template if:true={row.revTypeIsEditing}>
+                                            <lightning-combobox class="revenue-type-combobox" variant="label-hidden" value={row.displayRevenueType} options={revenueTypeOptions} data-key={row.key} data-field="Revenue_Type__c" onchange={handleCellChange} onblur={handleCellBlur} dropdown-alignment="auto"></lightning-combobox>
+                                        </template>
+                                        <template if:false={row.revTypeIsEditing}>
+                                            <div class={row.revTypeClass} data-key={row.key} data-field="Revenue_Type__c" onclick={handleCellClick}>{row.displayRevenueTypeText}</div>
+                                        </template>
+                                    </td>
+                                    <td class="col-term editable">
+                                        <template if:true={row.showTermInput}>
+                                            <lightning-input type="number" variant="label-hidden" step="1" min="1" class={row.termInputClass} value={row.displayContractPeriod} placeholder={row.termPlaceholder} data-key={row.key} data-field="Contract_Period__c" data-editing={row.termIsEditing} onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                        </template>
+                                        <template if:false={row.showTermInput}>
+                                            <div class={row.termClass} data-key={row.key} data-field="Contract_Period__c" onclick={handleCellClick}>{row.displayContractPeriodText}</div>
+                                        </template>
+                                    </td>
+                                    <td class="col-qty editable">
+                                        <template if:true={row.qtyIsEditing}>
+                                            <lightning-input type="number" variant="label-hidden" step="1" min="1" class="edit-input" value={row.displayQuantity} data-key={row.key} data-field="Quantity" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                        </template>
+                                        <template if:false={row.qtyIsEditing}>
+                                            <div class={row.qtyClass} data-key={row.key} data-field="Quantity" onclick={handleCellClick}>{row.displayQuantity}</div>
+                                        </template>
+                                    </td>
+                                    <td class="col-list-price">
+                                        {row.displayListPriceText}
+                                    </td>
+                                    <td class="col-price editable">
+                                        <template if:true={row.priceIsEditing}>
+                                            <lightning-input type="number" variant="label-hidden" step="0.01" class="edit-input" value={row.displayUnitPrice} data-key={row.key} data-field="UnitPrice" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                        </template>
+                                        <template if:false={row.priceIsEditing}>
+                                            <div class={row.priceClass} data-key={row.key} data-field="UnitPrice" onclick={handleCellClick}>
+                                                {row.displayUnitPriceText}
+                                            </div>
+                                        </template>
+                                    </td>
+                                    <td class="col-existing-qty editable">
+                                        <template if:true={row.existingQtyIsEditing}>
+                                            <lightning-input type="number" variant="label-hidden" step="1" min="0" class="edit-input" value={row.displayExistingQuantity} data-key={row.key} data-field="Existing_Quantity__c" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                        </template>
+                                        <template if:false={row.existingQtyIsEditing}>
+                                            <div class={row.existingQtyClass} data-key={row.key} data-field="Existing_Quantity__c" onclick={handleCellClick}>{row.displayExistingQuantityText}</div>
+                                        </template>
+                                    </td>
+                                    <td class="col-existing-price editable">
+                                        <template if:true={row.existingUnitPriceIsEditing}>
+                                            <lightning-input type="number" variant="label-hidden" step="0.01" min="0" class="edit-input" value={row.displayExistingUnitPrice} data-key={row.key} data-field="Existing_Unit_Price__c" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                        </template>
+                                        <template if:false={row.existingUnitPriceIsEditing}>
+                                            <div class={row.existingUnitPriceClass} data-key={row.key} data-field="Existing_Unit_Price__c" onclick={handleCellClick}>{row.displayExistingUnitPriceText}</div>
+                                        </template>
+                                    </td>
+                                    <td class="col-monthly-total">
+                                        {row.displayMonthlyTotalText}
+                                    </td>
+                                    <td class="col-discount editable">
+                                        <template if:true={row.discountIsEditing}>
+                                            <lightning-input type="number" variant="label-hidden" step="0.01" min="0" max="100" class="edit-input" value={row.displayDiscount} data-key={row.key} data-field="Discount" onchange={handleCellChange} onblur={handleCellBlur} onkeydown={handleCellKeyDown}></lightning-input>
+                                        </template>
+                                        <template if:false={row.discountIsEditing}>
+                                            <div class={row.discountClass} data-key={row.key} data-field="Discount" onclick={handleCellClick}>{row.displayDiscountText}</div>
+                                        </template>
+                                    </td>
+                                    <td class="col-total">
+                                        {row.displaySubTotalText}
+                                    </td>
+                                    <td class="col-total">
+                                        {row.displayTotalPriceText}
+                                    </td>
+                                    <td class="col-margin">
+                                        {row.displayMarginText}
+                                    </td>
+                                    <td class="col-mrr">
+                                        {row.displayMrrText}
+                                    </td>
+                                    <td class="col-net-mrr">
+                                        {row.displayNetMrrText}
+                                    </td>
+                                    <td class="col-net-tcv">
+                                        {row.displayNetTcvText}
+                                    </td>
+                                    <td class="col-actions"></td>
+                                </tr>
+                            </template>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <template if:true={hasEditModal}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="edit-modal-title" class="slds-modal slds-fade-in-open qli-modal">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={handleCloseEditModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="Close" size="small"></lightning-icon>
+                        </button>
+                        <h2 id="edit-modal-title" class="slds-modal__title slds-hyphenate">Edit Quote Line Item</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="modal-product-name">{editModal.productName}</div>
+                        <div class="modal-edit-grid">
+                            <lightning-combobox label="Revenue Type" value={editModal.revenueType} options={revenueTypeOptions} data-field="Revenue_Type__c" onchange={handleEditModalChange}></lightning-combobox>
+                            <lightning-input type="number" label="Sales Price" step="0.01" value={editModal.unitPrice} data-field="UnitPrice" onchange={handleEditModalChange}></lightning-input>
+                            <lightning-input type="number" label="Quantity" step="1" min="1" value={editModal.quantity} data-field="Quantity" onchange={handleEditModalChange}></lightning-input>
+                            <lightning-input type="number" label="Term (months)" step="1" min="1" value={editModal.contractPeriod} data-field="Contract_Period__c" onchange={handleEditModalChange}></lightning-input>
+                            <lightning-input type="number" label="Discount (%)" step="0.01" min="0" max="100" value={editModal.discount} data-field="Discount" onchange={handleEditModalChange}></lightning-input>
+                            <lightning-input type="number" label="List Price" value={editModal.listPrice} disabled></lightning-input>
+                        </div>
+                        <div class="modal-totals">
+                            <div>
+                                <span>Sub Total</span>
+                                <strong>{editModal.subTotalText}</strong>
+                            </div>
+                            <div>
+                                <span>Monthly Total</span>
+                                <strong>{editModal.monthlyTotalText}</strong>
+                            </div>
+                            <div>
+                                <span>Total Price</span>
+                                <strong>{editModal.totalPriceText}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="cpq-button" type="button" onclick={handleCloseEditModal}>Cancel</button>
+                        <button class="cpq-button primary" type="button" onclick={handleSaveEditModal}>Save</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <template if:true={isBrowseCatalogOpen}>
+            <c-browse-catalog-screen-action-fresh
+                record-id={recordId}
+                initial-bundle-product-id={browseInitialBundleProductId}
+                initial-bundle-product-name={browseInitialBundleProductName}
+                onbrowsecatalogmodalclose={handleCloseBrowseCatalog}>
+            </c-browse-catalog-screen-action-fresh>
+        </template>
+    </section>
+</template>
